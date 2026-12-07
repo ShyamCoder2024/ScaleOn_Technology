@@ -22,23 +22,29 @@
         if (/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var hash = location.hash;
+        // Chrome decides whether to restore on reload from the previous page's
+        // setting, so this stays manual and section links are followed below.
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         if (hash) history.replaceState(history.state, '', location.pathname + location.search);
         root.classList.add('intro', 'intro-seq');
-        var finished = false;
-        var restoreScrolling = function () {
-          if (document.readyState === 'complete') history.scrollRestoration = 'auto';
-          else addEventListener('load', function () { history.scrollRestoration = 'auto'; });
+        var toTop = function () { if (window.scrollY) window.scrollTo(0, 0); };
+        var followHash = function () {
+          var id = decodeURIComponent(location.hash.slice(1));
+          var target = id && document.getElementById(id);
+          if (target) target.scrollIntoView();
+          else if (!id) window.scrollTo(0, 0);
         };
+        addEventListener('scroll', toTop);
+        var finished = false;
         var done = function () {
           if (finished) return;
           finished = true;
+          removeEventListener('scroll', toTop);
           root.classList.remove('intro');
-          restoreScrolling();
+          addEventListener('hashchange', followHash);
           if (!hash) return;
           history.replaceState(history.state, '', hash);
-          var target = document.getElementById(decodeURIComponent(hash.slice(1)));
-          if (target) target.scrollIntoView({ behavior: 'smooth' });
+          followHash();
         };
         document.addEventListener('animationend', function (event) {
           if (event.animationName === 'intro-frame') done();

@@ -331,6 +331,7 @@ html.intro-seq {
 
 html.intro {
   overflow: hidden;
+  scroll-behavior: auto;
 }
 
 .hero {
