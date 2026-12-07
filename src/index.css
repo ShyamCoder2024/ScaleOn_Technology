@@ -296,9 +296,9 @@ html.js:not(.app-ready) [data-reveal] {
 }
 
 /* ---------------------------------------------------------------------------
-   First-visit intro — "expanding hero reveal".
-   The inline script in index.html adds `intro` + `intro-seq` to <html> once
-   per session (skipped for reduced motion and deep links). Everything below
+   Page-load intro — "expanding hero reveal".
+   The inline script in index.html adds `intro` + `intro-seq` to <html> on
+   every load (skipped for reduced motion and automated audits). Everything below
    is timed in CSS from the first paint, so it never waits for JavaScript.
    `intro` is removed when the frame finishes opening; `intro-seq` stays and
    only shifts the hero entrance delays, so nothing jumps mid-animation.

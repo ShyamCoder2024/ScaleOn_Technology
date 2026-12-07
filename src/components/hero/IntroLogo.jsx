@@ -1,6 +1,6 @@
 import { RING, WORD_LINE_1, WORD_LINE_2, ZIGZAG_PATH } from '../../lib/brandPaths';
 
-// Brand lockup split into parts for the first-visit intro. Rendered on every
+// Brand lockup split into parts for the page-load intro. Rendered on every
 // page but only displayed while <html> has the `intro` class (see index.css).
 export function IntroLogo() {
   return (
