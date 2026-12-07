@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const textOf = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
 export function assertPrerenderedHtml(html, outputName = 'dist/index.html') {
   const rootStart = html.indexOf('<div id="root">');
   const bodyEnd = html.indexOf('</body>', rootStart);
@@ -11,19 +13,24 @@ export function assertPrerenderedHtml(html, outputName = 'dist/index.html') {
   }
 
   const rootHtml = html.slice(rootStart, bodyEnd);
-  const requiredContent = [
-    '<h1',
-    'We Build the Tools That Build Your Growth.',
-    'Scaleon Technologies',
-    'Frequently Asked',
-  ];
+  const heading = rootHtml.match(/<h1[\s>][\s\S]*?<\/h1>/);
+  const problems = [];
 
-  const missingContent = requiredContent.filter((content) => !rootHtml.includes(content));
+  if (!heading) {
+    problems.push('<h1>');
+  } else if (textOf(heading[0]) !== 'We build the tools that build your growth.') {
+    problems.push(`h1 text (got "${textOf(heading[0])}")`);
+  }
 
-  if (missingContent.length > 0) {
-    throw new Error(
-      `Pre-render verification failed: missing crawlable homepage content: ${missingContent.join(', ')}`,
-    );
+  const rootText = textOf(rootHtml);
+  for (const content of ['Scaleon Technologies', 'Frequently asked questions']) {
+    if (!rootText.includes(content)) problems.push(content);
+  }
+
+  if (!html.includes('"@type":"FAQPage"')) problems.push('FAQPage structured data');
+
+  if (problems.length > 0) {
+    throw new Error(`Pre-render verification failed: missing crawlable homepage content: ${problems.join(', ')}`);
   }
 }
 

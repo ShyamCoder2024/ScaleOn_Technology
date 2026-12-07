@@ -1,76 +1,115 @@
-import { memo } from 'react';
-import { Mail, MapPin, Linkedin, Instagram } from 'lucide-react';
+import { ArrowUp, Instagram, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { contact, footer } from '../lib/content';
+import { Logo } from './ui/Logo';
 
-const Footer = () => {
-    return (
-        <footer className="bg-[#050505] text-white py-8 md:py-20 border-t border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:grid md:grid-cols-4 gap-8 md:gap-12 mb-8 md:mb-12">
+const SOCIALS = [
+  { label: 'Scaleon Technologies on LinkedIn', href: contact.linkedin, icon: Linkedin },
+  { label: 'Scaleon Technologies on Instagram', href: contact.instagram, icon: Instagram },
+];
 
-                    {/* Brand Column */}
-                    <div className="col-span-1 md:col-span-1 flex flex-col items-center md:items-start text-center md:text-left">
-                        <img src="/logo.png" alt="ScaleOn" loading="lazy" decoding="async" fetchPriority="low" className="h-8 md:h-12 w-auto mb-4 opacity-90 invert" />
-                        <p className="text-zinc-500 text-xs leading-relaxed mb-6 max-w-xs mx-auto md:mx-0">
-                            Building the future of business automation. We replace manual workflows with intelligent systems.
-                        </p>
-                        <div className="flex gap-5 justify-center md:justify-start">
-                            <a href="https://www.linkedin.com/in/scaleon-technologies-242840373/" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white transition-colors p-2 -m-2"><Linkedin size={16} /></a>
-                            <a href="https://www.instagram.com/scaleon_technologies/" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white transition-colors p-2 -m-2"><Instagram size={16} /></a>
-                        </div>
-                    </div>
+const heading = 'font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white/40';
+const link = 'text-[15px] text-white/70 transition-colors duration-300 hover:text-white';
 
-                    {/* Navigation Columns */}
-                    <div className="col-span-3 grid grid-cols-2 gap-8 md:gap-8 w-full">
-                        <div className="text-center md:text-left">
-                            <h4 className="font-semibold text-zinc-100 mb-4 md:mb-6 text-xs md:text-sm tracking-wide uppercase opacity-80">Company</h4>
-                            <ul className="space-y-3 md:space-y-4 text-xs md:text-sm text-zinc-500">
-                                <li><a href="#" className="hover:text-indigo-400 transition-colors">About Us</a></li>
-                                <li><a href="#" className="hover:text-indigo-400 transition-colors">Careers</a></li>
-                                <li><a href="#" className="hover:text-indigo-400 transition-colors">Blog</a></li>
-                            </ul>
-                        </div>
-                        <div className="text-center md:text-left">
-                            <h4 className="font-semibold text-zinc-100 mb-4 md:mb-6 text-xs md:text-sm tracking-wide uppercase opacity-80">Services</h4>
-                            <ul className="space-y-3 md:space-y-4 text-xs md:text-sm text-zinc-500">
-                                <li><a href="#" className="hover:text-indigo-400 transition-colors">AI Automation</a></li>
-                                <li><a href="#" className="hover:text-indigo-400 transition-colors">CRM Solutions</a></li>
-                                <li><a href="#" className="hover:text-indigo-400 transition-colors">Consulting</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Contact Section - Minimal Mobile Row */}
-                <div className="border-t border-white/5 py-8 md:py-0 md:border-none md:mt-0 flex flex-col items-center md:items-start md:flex-row md:justify-between gap-6 mb-8 md:mb-0">
-                    <div className="flex flex-col md:flex-row items-center md:items-start gap-3 md:gap-8 text-xs md:text-sm text-zinc-500">
-                        <a href="mailto:scaleontechnology@gmail.com" className="flex items-center gap-3 hover:text-white transition-colors group">
-                            <div className="p-2 rounded-full bg-white/5 group-hover:bg-white/10 transition-colors">
-                                <Mail size={14} className="text-white" />
-                            </div>
-                            scaleontechnology@gmail.com
-                        </a>
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 rounded-full bg-white/5">
-                                <MapPin size={14} className="text-white" />
-                            </div>
-                            <span>Pune, India</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Bottom Bar */}
-                <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-                    <p className="text-zinc-600 text-[10px] uppercase tracking-wide">
-                        © {new Date().getFullYear()} Scaleon Technologies.
-                    </p>
-                    <div className="flex gap-6 text-[10px] text-zinc-600 uppercase tracking-wide">
-                        <a href="#" className="hover:text-zinc-400 transition-colors">Privacy</a>
-                        <a href="#" className="hover:text-zinc-400 transition-colors">Terms</a>
-                    </div>
-                </div>
+export function Footer() {
+  return (
+    <footer className="px-2 pb-2 pt-2 sm:px-3 sm:pb-3 sm:pt-3">
+      <div className="relative overflow-hidden rounded-[28px] bg-ink text-white sm:rounded-[36px]">
+        <div className="mx-auto w-full max-w-[1240px] px-5 pt-16 sm:px-8 sm:pt-20">
+          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10">
+            <div>
+              <Logo tone="light" loading="lazy" className="h-9 sm:h-10" />
+              <p className="mt-6 max-w-[34ch] text-[15px] leading-relaxed text-white/55">{footer.tagline}</p>
+              <ul className="mt-7 flex gap-2.5">
+                {SOCIALS.map(({ label, href, icon: Icon }) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="grid size-11 place-items-center rounded-full bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition-colors duration-300 hover:bg-white hover:text-ink"
+                    >
+                      <Icon className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-        </footer>
-    );
-};
 
-export default memo(Footer);
+            {footer.columns.map((column) => (
+              <nav key={column.title} aria-label={column.title}>
+                <p className={heading}>{column.title}</p>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {column.links.map((item) => (
+                    <li key={item.label}>
+                      <a href={item.href} className={link}>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+
+            <div>
+              <p className={heading}>Contact</p>
+              <ul className="mt-5 flex flex-col gap-3.5">
+                <li>
+                  <a href={`mailto:${contact.email}`} className={`${link} inline-flex items-center gap-3`}>
+                    <Mail className="size-4 shrink-0 text-volt" strokeWidth={2} aria-hidden="true" />
+                    {contact.email}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={contact.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${link} inline-flex items-center gap-3`}
+                  >
+                    <MessageCircle className="size-4 shrink-0 text-volt" strokeWidth={2} aria-hidden="true" />
+                    Chat on WhatsApp
+                  </a>
+                </li>
+                <li className="inline-flex items-center gap-3 text-[15px] text-white/70">
+                  <MapPin className="size-4 shrink-0 text-volt" strokeWidth={2} aria-hidden="true" />
+                  {contact.location}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-16 flex flex-col-reverse items-start gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Scaleon Technologies. All rights
+              reserved.
+            </p>
+            <a
+              href="#top"
+              className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60 transition-colors hover:text-white"
+            >
+              Back to top
+              <ArrowUp
+                className="size-3.5 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div aria-hidden="true" className="pointer-events-none select-none px-5 pb-5 sm:px-8 sm:pb-8">
+          <img
+            src="/brand/scaleon-logo-white.svg"
+            alt=""
+            width="1329"
+            height="239"
+            loading="lazy"
+            decoding="async"
+            className="mx-auto w-full max-w-[1240px] opacity-[0.06]"
+          />
+        </div>
+      </div>
+    </footer>
+  );
+}

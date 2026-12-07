@@ -1,92 +1,78 @@
-import { ShoppingCart, Factory, Briefcase, User, ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import {
+  BadgeCheck,
+  Briefcase,
+  Building2,
+  Clock3,
+  Factory,
+  ShoppingBag,
+  Stethoscope,
+  Store,
+  Truck,
+  UsersRound,
+  UtensilsCrossed,
+} from 'lucide-react';
+import { industries } from '../lib/content';
+import { Reveal } from './ui/Reveal';
 
-const industries = [
-    {
-        icon: ShoppingCart,
-        title: 'Retail & E-commerce',
-        description: 'Inventory management, sales automation, and customer experience optimization.'
-    },
-    {
-        icon: Factory,
-        title: 'Manufacturing',
-        description: 'Process optimization, supply chain automation, and quality control systems.'
-    },
-    {
-        icon: Briefcase,
-        title: 'Service Agencies',
-        description: 'CRM solutions, lead management, and automated client communication.'
-    },
-    {
-        icon: User,
-        title: 'Freelancers',
-        description: 'Workflow automation, invoicing, and project management solutions.'
-    }
-];
-
-const Industries = () => {
-    return (
-        <section id="industries" className="py-24 md:py-32 px-4 relative">
-            <div className="max-w-7xl mx-auto">
-                {/* Section Header */}
-                <div className="text-center mb-16">
-                    <motion.h2
-                        initial={{ opacity: 0.85, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="font-display text-3xl md:text-5xl font-bold text-zinc-900 mb-4"
-                    >
-                        Industry-Specific Solutions
-                    </motion.h2>
-                    <motion.p
-                        initial={{ opacity: 0.85, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="text-lg text-zinc-500 max-w-2xl mx-auto"
-                    >
-                        Tailored automation solutions optimized for your specific sector.
-                    </motion.p>
-                </div>
-
-                {/* Industries Grid */}
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {industries.map((industry, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0.85, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.03 }}
-                            whileHover={{ y: -5 }}
-                            className="bg-zinc-50 rounded-2xl p-8 border border-zinc-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-100 transition-all duration-300 group cursor-pointer h-full flex flex-col"
-                        >
-                            {/* Icon */}
-                            <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:bg-indigo-600 transition-colors duration-300">
-                                <industry.icon className="text-indigo-600 group-hover:text-white transition-colors duration-300" size={24} />
-                            </div>
-
-                            {/* Title */}
-                            <h3 className="font-display text-xl font-bold text-zinc-900 mb-3 group-hover:text-indigo-600 transition-colors">
-                                {industry.title}
-                            </h3>
-
-                            {/* Description */}
-                            <p className="text-zinc-500 text-sm mb-6 flex-grow leading-relaxed">
-                                {industry.description}
-                            </p>
-
-                            {/* Learn More Link */}
-                            <div className="flex items-center text-indigo-600 font-semibold text-sm mt-auto">
-                                <span>Explore Solutions</span>
-                                <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+const ICONS = {
+  'Clinics & Healthcare': Stethoscope,
+  'Restaurants & Cafes': UtensilsCrossed,
+  'Real Estate Firms': Building2,
+  'Service Agencies': Briefcase,
+  'Retail Stores': Store,
+  Logistics: Truck,
+  Manufacturing: Factory,
+  'E-commerce': ShoppingBag,
 };
 
-export default Industries;
+const TRUST = [
+  { icon: Clock3, label: 'Live in 2–4 weeks' },
+  { icon: UsersRound, label: 'No extra staff needed' },
+  { icon: BadgeCheck, label: '100% free automation plan' },
+];
+
+export function Industries() {
+  return (
+    <section id="industries" aria-labelledby="industries-title" className="relative py-12 sm:py-16">
+      <Reveal className="mx-auto flex w-full max-w-[1240px] flex-col items-center gap-5 px-5 text-center sm:px-8 xl:flex-row xl:justify-between xl:text-left">
+        <h2
+          id="industries-title"
+          className="text-balance font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ink/55 xl:whitespace-nowrap"
+        >
+          Built for businesses that run on calls, WhatsApp &amp; spreadsheets
+        </h2>
+        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink/75">
+          {TRUST.map(({ icon: Icon, label }) => (
+            <li key={label} className="flex items-center gap-2 whitespace-nowrap">
+              <Icon className="size-3.5 text-azure-600" strokeWidth={2.2} aria-hidden="true" />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+
+      <Reveal variant="fade" delay={120} className="hover-pause mask-fade-x relative mt-9 overflow-hidden sm:mt-11">
+        <ul className="flex w-max animate-marquee items-center">
+          {[...industries, ...industries].map((name, index) => {
+            const Icon = ICONS[name];
+            const duplicate = index >= industries.length;
+            return (
+              <li
+                key={`${name}-${index}`}
+                aria-hidden={duplicate || undefined}
+                className="group flex shrink-0 items-center gap-3 px-6 text-[22px] font-medium tracking-[-0.03em] text-ink/30 transition-colors duration-500 hover:text-ink sm:px-9 sm:text-[28px]"
+              >
+                <Icon
+                  className="size-6 text-ink/25 transition-colors duration-500 group-hover:text-azure-600 sm:size-7"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                {name}
+              </li>
+            );
+          })}
+        </ul>
+      </Reveal>
+    </section>
+  );
+}

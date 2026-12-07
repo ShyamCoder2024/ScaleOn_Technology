@@ -1,187 +1,316 @@
-import { useState, useEffect, useRef } from 'react';
-import { Menu, X, ArrowRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useTheme } from '../lib/theme';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { contact, navLinks } from '../lib/content';
+import { cn } from '../lib/utils';
+import { PillLink } from './ui/Button';
+import { Logo } from './ui/Logo';
 
-const Header = () => {
-    const theme = useTheme();
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-    const ticking = useRef(false);
-    const lastScrollTime = useRef(0);
+const EASE = [0.16, 1, 0.3, 1];
 
-    useEffect(() => {
-        const updateScrolled = () => {
-            setScrolled(window.scrollY > 50);
-            ticking.current = false;
-        };
+function useScrollState() {
+  const [state, setState] = useState({ scrolled: false, hidden: false });
 
-        const handleScroll = () => {
-            const now = Date.now();
-            // Throttle to ~30fps (32ms) for low-end device performance
-            if (now - lastScrollTime.current < 32) return;
-            lastScrollTime.current = now;
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      setState((prev) => {
+        const scrolled = y > 32;
+        let hidden = prev.hidden;
+        if (Math.abs(delta) > 6) hidden = delta > 0 && y > window.innerHeight * 0.85;
+        return prev.scrolled === scrolled && prev.hidden === hidden ? prev : { scrolled, hidden };
+      });
+      if (Math.abs(delta) > 6) lastY = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    frame = requestAnimationFrame(update);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
-            if (!ticking.current) {
-                requestAnimationFrame(updateScrolled);
-                ticking.current = true;
-            }
-        };
+  return state;
+}
 
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        updateScrolled(); // Initial check
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+function useActiveSection() {
+  const [active, setActive] = useState(null);
 
-    const isDark = theme === 'dark';
-
-    return (
-        <>
-            {/* PERFORMANCE: plain sticky header (no motion wrapper needed) and no
-                will-change hint - the browser promotes it naturally when blurred. */}
-            <header
-                className={`sticky top-0 left-0 right-0 z-[100] transition-[background-color,padding,border-color] duration-300 md:duration-500 ${scrolled
-                    ? isDark
-                        ? 'bg-black/90 backdrop-blur-sm md:backdrop-blur-md border-b border-white/10 py-3 shadow-sm'
-                        : 'bg-white/80 backdrop-blur-sm md:backdrop-blur-md border-b border-zinc-200/50 py-3 shadow-sm'
-                    : isDark
-                        ? 'bg-transparent py-5'
-                        : 'bg-white py-5'
-                    }`}
-                style={{ transform: 'translateZ(0)' }}
-            >
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex justify-between items-center">
-                        {/* Logo */}
-                        <a href="#" className="flex items-center gap-3 relative z-50">
-                            <img
-                                src="/logo.png"
-                                alt="Scaleon Technologies"
-                                width="200"
-                                height="80"
-                                fetchPriority="high"
-                                className={`transition-all duration-300 ${scrolled ? 'h-14 lg:h-16' : 'h-14 md:h-16 lg:h-20'} w-auto ${isDark ? 'brightness-0 invert' : ''}`}
-                            />
-                        </a>
-
-                        {/* Desktop Menu */}
-                        <div className="hidden md:flex items-center gap-8">
-                            {['Solutions', 'Industries', 'Testimonials', 'FAQ'].map((item) => (
-                                <a
-                                    key={item}
-                                    href={`#${item.toLowerCase()}`}
-                                    className={`text-sm font-medium transition-colors relative group ${isDark ? 'text-zinc-300 hover:text-white' : 'text-zinc-600 hover:text-indigo-600'
-                                        }`}
-                                >
-                                    {item}
-                                    <span className={`absolute inset-x-0 -bottom-1 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform origin-left ${isDark ? 'bg-white' : 'bg-indigo-600'
-                                        }`} />
-                                </a>
-                            ))}
-                            <a
-                                href="#contact"
-                                className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 shadow-lg hover:scale-105 active:scale-95 ${isDark
-                                    ? 'bg-white text-black hover:bg-zinc-200 shadow-white/10'
-                                    : 'bg-zinc-900 text-white hover:bg-zinc-800 shadow-zinc-200'
-                                    }`}
-                            >
-                                Contact Us
-                            </a>
-                        </div>
-
-                        {/* Mobile Menu Button */}
-                        <button
-                            onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            className={`md:hidden p-2 rounded-full transition-colors relative z-50 ${isDark ? 'hover:bg-white/10 text-white' : 'hover:bg-zinc-100 text-zinc-900'
-                                }`}
-                        >
-                            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                        </button>
-                    </div>
-                </div>
-
-            </header>
-
-            {/* Mobile Menu - Floating Glass Box */}
-            <AnimatePresence>
-                {isMenuOpen && (
-                    <>
-                        {/* Backdrop */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="fixed inset-0 z-[150] bg-black/40 backdrop-blur-sm md:hidden"
-                            onClick={() => setIsMenuOpen(false)}
-                        />
-
-                        {/* Floating Modal Container */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95, y: -20 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-                            transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
-                            className={`fixed top-20 left-4 right-4 z-[200] rounded-3xl backdrop-blur-3xl shadow-2xl md:hidden overflow-hidden ${isDark
-                                ? 'bg-black/60 border border-white/10'
-                                : 'bg-white/40 border border-white/40'
-                                }`}
-                        >
-
-                            {/* Inner Glass Shine */}
-                            <div className={`absolute inset-0 pointer-events-none bg-gradient-to-br to-transparent opacity-50 ${isDark ? 'from-white/5' : 'from-white/40'
-                                }`} />
-
-                            <div className="relative z-10 flex flex-col p-6">
-                                {/* Menu Header */}
-                                <div className="flex justify-between items-center mb-8">
-                                    <span className="text-xs font-bold tracking-widest text-zinc-400 uppercase">Navigation</span>
-                                    <button
-                                        onClick={() => setIsMenuOpen(false)}
-                                        className={`p-2 rounded-full transition-colors ${isDark
-                                            ? 'bg-white/10 hover:bg-white/20 text-white'
-                                            : 'bg-zinc-100/50 hover:bg-zinc-100 text-zinc-500'
-                                            }`}
-                                    >
-                                        <X size={18} />
-                                    </button>
-                                </div>
-
-                                {/* Menu Items */}
-                                <div className="space-y-2">
-                                    {['Solutions', 'Industries', 'Testimonials', 'FAQ'].map((item, i) => (
-                                        <motion.a
-                                            initial={{ opacity: 0, x: -10 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: i * 0.03 }}
-                                            key={item}
-                                            href={`#${item.toLowerCase()}`}
-                                            className={`block p-4 rounded-xl transition-all group flex items-center justify-between ${isDark
-                                                ? 'hover:bg-white/10'
-                                                : 'hover:bg-white/50'
-                                                }`}
-                                            onClick={() => setIsMenuOpen(false)}
-                                        >
-                                            <span className={`text-xl font-bold transition-colors ${isDark
-                                                ? 'text-white group-hover:text-indigo-400'
-                                                : 'text-zinc-800 group-hover:text-indigo-600'
-                                                }`}>
-                                                {item}
-                                            </span>
-                                            <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isDark
-                                                ? 'text-zinc-400 group-hover:text-indigo-400'
-                                                : 'text-zinc-300 group-hover:text-indigo-600'
-                                                }`} />
-                                        </motion.a>
-                                    ))}
-                                </div>
-                            </div>
-                        </motion.div>
-                    </>
-                )}
-            </AnimatePresence>
-        </>
+  useEffect(() => {
+    const targets = ['top', ...navLinks.map((link) => link.id)]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id === 'top' ? null : entry.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
     );
-};
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
 
-export default Header;
+  return active;
+}
+
+function MenuIcon({ open }) {
+  return (
+    <span aria-hidden="true" className="relative block h-3 w-4">
+      <span
+        className={cn(
+          'absolute left-0 top-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-500 ease-out-expo',
+          open && 'translate-y-[5.25px] rotate-45',
+        )}
+      />
+      <span
+        className={cn(
+          'absolute bottom-0 left-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-500 ease-out-expo',
+          open && '-translate-y-[5.25px] -rotate-45',
+        )}
+      />
+    </span>
+  );
+}
+
+function MobileMenu({ open, onClose, active, buttonRef }) {
+  const panelRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = 'hidden';
+    const trigger = buttonRef.current;
+    panelRef.current?.querySelector('a')?.focus({ preventScroll: true });
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !panelRef.current) return;
+      const focusables = [trigger, ...panelRef.current.querySelectorAll('a[href], button')].filter(Boolean);
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onDesktop = (event) => event.matches && onClose();
+
+    document.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onDesktop);
+    return () => {
+      root.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onDesktop);
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [open, onClose, buttonRef]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <>
+          <motion.div
+            key="backdrop"
+            className="fixed inset-0 -z-10 bg-ink/25 backdrop-blur-[3px] lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            onClick={onClose}
+          />
+          <motion.div
+            key="panel"
+            ref={panelRef}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="absolute inset-x-3 top-[76px] max-h-[calc(100svh-92px)] overflow-y-auto rounded-[28px] bg-white p-6 shadow-[0_30px_80px_-30px_rgba(10,10,11,0.45)] ring-1 ring-ink/5 sm:inset-x-5 sm:top-[84px] lg:hidden"
+            initial={{ opacity: 0, y: -14, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98, transition: { duration: 0.25 } }}
+            transition={{ duration: 0.5, ease: EASE }}
+          >
+            <nav aria-label="Mobile">
+              <ul>
+                {navLinks.map((link, index) => (
+                  <motion.li
+                    key={link.id}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.06 + index * 0.045, ease: EASE }}
+                  >
+                    <a
+                      href={`#${link.id}`}
+                      onClick={onClose}
+                      aria-current={active === link.id ? 'true' : undefined}
+                      className="group flex items-baseline justify-between border-b border-line py-4 text-[28px] font-medium tracking-[-0.03em] text-ink"
+                    >
+                      <span className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
+                        {link.label}
+                      </span>
+                      <span
+                        className={cn(
+                          'font-mono text-[11px] tracking-[0.16em]',
+                          active === link.id ? 'text-azure-600' : 'text-ink/35',
+                        )}
+                      >
+                        0{index + 1}
+                      </span>
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+            </nav>
+            <motion.div
+              className="mt-6 grid gap-2.5"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3, ease: EASE }}
+            >
+              <PillLink href="#contact" variant="volt" magnetic={false} onClick={onClose} className="justify-between">
+                Get your free plan
+              </PillLink>
+              <PillLink
+                href={contact.whatsappUrl}
+                variant="light"
+                magnetic={false}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="justify-between"
+              >
+                Chat on WhatsApp
+              </PillLink>
+              <a
+                href={`mailto:${contact.email}`}
+                className="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink/50"
+              >
+                {contact.email}
+              </a>
+            </motion.div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
+
+export function Header() {
+  const { scrolled, hidden } = useScrollState();
+  const active = useActiveSection();
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef(null);
+  const solid = scrolled || open;
+  const closeMenu = useCallback(() => setOpen(false), []);
+
+  return (
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-[translate] duration-500 ease-out-expo',
+        hidden && !open && '-translate-y-[130%]',
+      )}
+    >
+      <div className="header-in px-3 pt-3 sm:px-5 sm:pt-4">
+        <div
+          className={cn(
+            'mx-auto flex h-14 items-center justify-between gap-4 rounded-full pl-4 pr-2 transition-[max-width,background-color,box-shadow] duration-700 ease-out-expo sm:h-[60px] sm:pl-6',
+            solid
+              ? 'max-w-[1120px] bg-white/80 shadow-[0_12px_40px_-18px_rgba(10,10,11,0.35)] ring-1 ring-ink/[0.06] backdrop-blur-xl'
+              : 'max-w-[1320px] bg-transparent',
+          )}
+        >
+          <a
+            href="#top"
+            aria-label="Scaleon Technologies — back to top"
+            className="relative block h-7 w-[156px] shrink-0 sm:h-8 sm:w-[178px]"
+          >
+            <Logo
+              tone="light"
+              alt=""
+              loading="eager"
+              className={cn('absolute inset-0 h-full transition-opacity duration-500', solid && 'opacity-0')}
+            />
+            <Logo
+              tone="dark"
+              alt=""
+              loading="eager"
+              className={cn('absolute inset-0 h-full transition-opacity duration-500', !solid && 'opacity-0')}
+            />
+          </a>
+
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-0.5">
+              {navLinks.map((link) => {
+                const isActive = active === link.id;
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={`#${link.id}`}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={cn(
+                        'relative isolate block rounded-full px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-300',
+                        solid ? 'text-ink/55 hover:text-ink' : 'text-white/75 hover:text-white',
+                        isActive && (solid ? 'text-ink' : 'text-white'),
+                      )}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-active"
+                          className={cn('absolute inset-0 -z-10 rounded-full', solid ? 'bg-ink/[0.06]' : 'bg-white/15')}
+                          transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                        />
+                      )}
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <PillLink
+              href="#contact"
+              variant={solid ? 'ink' : 'light'}
+              className="hidden h-11 pl-5 text-[11px] sm:inline-flex"
+            >
+              Let&apos;s talk
+            </PillLink>
+            <button
+              ref={buttonRef}
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              className={cn(
+                'grid size-11 place-items-center rounded-full transition-colors duration-500 lg:hidden',
+                solid ? 'bg-ink text-white' : 'glass-dark text-white',
+              )}
+            >
+              <MenuIcon open={open} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <MobileMenu open={open} onClose={closeMenu} active={active} buttonRef={buttonRef} />
+    </header>
+  );
+}

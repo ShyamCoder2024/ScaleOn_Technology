@@ -1,501 +1,789 @@
 @import "tailwindcss";
 
+/* Laptop-width screens with little height (1366×768, 1280×720, tablets in
+   landscape) get a compact hero so the card arc stays above the fold. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 880px));
+
+/* ---------------------------------------------------------------------------
+   Fonts — self-hosted Geist (SIL OFL 1.1, see /fonts/OFL-LICENSE.txt).
+   The latin files are preloaded from index.html.
+--------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-mono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Metric-matched fallback so text does not shift when Geist swaps in. */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 106.4%;
+  ascent-override: 94.5%;
+  descent-override: 27.7%;
+  line-gap-override: 0%;
+}
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+--------------------------------------------------------------------------- */
 @theme {
-  --font-family-sans: 'Inter', system-ui, sans-serif;
-  --font-family-display: 'Montserrat', system-ui, sans-serif;
-  --color-primary: #2563EB;
-  --color-primary-dark: #1D4ED8;
-  --color-dark: #101418;
-  --color-success: #16A34A;
+  --font-sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --animate-scroll: scroll 40s linear infinite;
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --color-ink: #0a0a0b;
+  --color-ink-2: #121215;
+  --color-ink-3: #1b1b20;
+  --color-mist: #f2f3f5;
+  --color-line: #e6e7eb;
+  --color-muted: #6a6b75;
+  --color-volt: #d4f55c;
+  --color-volt-strong: #c2e83c;
 
-  @keyframes scroll {
-    from {
-      transform: translateX(0);
-    }
+  --color-azure-50: #eef6ff;
+  --color-azure-100: #dcebff;
+  --color-azure-200: #b9d8ff;
+  --color-azure-300: #86bcfb;
+  --color-azure-400: #4f9cf6;
+  --color-azure-500: #2a82ee;
+  --color-azure-600: #1569e2;
+  --color-azure-700: #0f56c2;
+  --color-azure-800: #11469a;
+  --color-azure-900: #0f3470;
 
-    to {
-      transform: translateX(calc(-100% - 2rem));
-    }
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-quart) infinite;
+  --animate-blink: blink 1.1s steps(1) infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -10px, 0); }
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
   }
 }
 
-.font-montserrat {
-  font-family: var(--font-family-display);
-}
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    background-color: #ffffff;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
 
-/* Mobile H1 Typography Utility */
-@media (max-width: 768px) {
-  .mobile-h1 {
-    font-size: 36px !important;
-    line-height: 1.1 !important;
-    max-height: calc(36px * 1.1 * 4);
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
-    -webkit-box-orient: vertical;
+  body {
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-volt);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-azure-500);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-/* Performance optimizations */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Fixed background layer - color driven by html[data-theme] set from the
-   theme store. Crossing dark sections repaints only this one layer instead
-   of re-rendering the React tree. */
-.theme-bg {
-  background-color: #ffffff;
-  transition: background-color 0.7s ease-out;
-}
-
-html[data-theme='dark'] .theme-bg {
-  background-color: #050505;
-}
-
-/* PERFORMANCE: sections that scroll out of view get data-offscreen="true"
-   from a single shared IntersectionObserver. Pausing their CSS animations
-   (marquees, pulses, grid fades, cursors) frees the compositor and main
-   thread while the user scrolls elsewhere. Framer Motion springs and CSS
-   transitions are unaffected. */
-[data-offscreen='true'],
-[data-offscreen='true'] * {
-  animation-play-state: paused !important;
-}
-
-html {
-  scroll-behavior: auto;
-}
-
-/* PREMIUM: native smooth anchor scrolling on capable pointer devices.
-   Compositor-driven (no JS), and respects prefers-reduced-motion. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 }
 
-/* On mobile, disable scroll-behavior:smooth to avoid jank */
-@media screen and (max-width: 768px) {
-  html {
-    scroll-behavior: auto !important;
+/* ---------------------------------------------------------------------------
+   Scroll reveal — progressive enhancement. `html.js` is set by an inline
+   script before first paint, so content stays visible without JavaScript.
+   If the app never mounts, a delayed fallback reveals everything anyway.
+--------------------------------------------------------------------------- */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 1.1s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal='fade'] {
+  transform: none;
+}
+
+html.js [data-reveal='scale'] {
+  transform: translate3d(0, 18px, 0) scale(0.965);
+}
+
+html.js [data-reveal][data-inview] {
+  opacity: 1;
+  transform: none;
+}
+
+html.js:not(.app-ready) [data-reveal] {
+  animation: reveal-fallback 0s 3s forwards;
+}
+
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  overflow-x: hidden;
-  background-color: #FAFAFA;
-  /* Slightly warmer/premium white */
-  color: #101418;
-  /* Note: Removed transform: translateZ(0) as it breaks position:sticky on Header */
+/* ---------------------------------------------------------------------------
+   Surfaces
+--------------------------------------------------------------------------- */
+.sky-gradient {
+  background:
+    radial-gradient(120% 70% at 50% 108%, rgba(214, 236, 255, 0.9) 0%, rgba(140, 197, 250, 0.35) 38%, transparent 68%),
+    radial-gradient(60% 45% at 50% -8%, rgba(255, 255, 255, 0.22) 0%, transparent 70%),
+    linear-gradient(180deg, #0a5bd3 0%, #1569e2 30%, #2a82ee 55%, #5aa8f6 78%, #8cc5fa 100%);
 }
 
-
-/* Fix bottom overscroll to match footer */
-html {
-  background-color: #050505;
-  overscroll-behavior-y: none;
-  /* Prevent rubber-banding on Mac/iOS */
-  -webkit-text-size-adjust: 100%;
-  /* Prevent font scaling in landscape */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
 }
 
+/* Frosted card used on top of the sky. Blur is kept small so it stays cheap. */
+.glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 20px 40px -18px rgba(9, 44, 110, 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
 
-/* Mobile Optimizations */
-@media screen and (max-width: 768px) {
+.glass-dark {
+  background: linear-gradient(160deg, rgba(10, 30, 70, 0.42), rgba(10, 30, 70, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+}
 
-  input,
-  select,
-  textarea {
-    font-size: 16px !important;
-    /* Prevent iOS zoom on focus */
+/* Glass look without backdrop-filter, for cards inside 3D scenes (Safari
+   drops or flickers backdrop blur inside preserve-3d contexts). */
+.glass-card {
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.36), transparent 60%),
+    linear-gradient(165deg, rgba(110, 170, 250, 0.72), rgba(21, 105, 226, 0.62));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 24px 48px -20px rgba(9, 44, 110, 0.55);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.mask-fade-y {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+/* --card-h is measured in JS; a card taller than the viewport pins with its
+   bottom edge in view instead of at the stack offset. */
+.stack-card {
+  top: min(var(--sticky-top), calc(100vh - var(--card-h, 0px) - 16px));
+}
+
+@supports (height: 1svh) {
+  .stack-card {
+    top: min(var(--sticky-top), calc(100svh - var(--card-h, 0px) - 16px));
   }
 }
 
-* {
-  -webkit-tap-highlight-color: transparent;
-  /* Remove gray tap highlight on mobile */
-}
-
-/* Premium Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #E4E4E7;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #D4D4D8;
-}
-
-/* Utilities */
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
+.scrollbar-none {
   scrollbar-width: none;
 }
 
-.glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
-.dark-glass {
-  background: rgba(16, 20, 24, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+/* ---------------------------------------------------------------------------
+   First-visit intro — "expanding hero reveal".
+   The inline script in index.html adds `intro` + `intro-seq` to <html> once
+   per session (skipped for reduced motion and deep links). Everything below
+   is timed in CSS from the first paint, so it never waits for JavaScript.
+   `intro` is removed when the frame finishes opening; `intro-seq` stays and
+   only shifts the hero entrance delays, so nothing jumps mid-animation.
+
+   0.05s  ring draws, zigzag wipes in, wordmark rises, progress line fills
+   1.05s  wordmark leaves, the mark glides to the centre and grows
+   1.35s  a window opens inside the ring…
+   1.56s  …and expands into the full hero frame (done at 2.55s)
+--------------------------------------------------------------------------- */
+:root {
+  --intro-offset: 0ms;
+  --header-delay: 0.1s;
+  --lw: 216px;
 }
 
-/* Typing cursor animation */
-@keyframes blink {
-
-  0%,
-  50% {
-    opacity: 1;
-  }
-
-  51%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.typing-cursor {
-  animation: blink 1s infinite;
-}
-
-/* Infinite Scroll Utility */
-.scroller {
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-}
-
-.scroller[data-animated="true"] .scroller__inner {
-  width: max-content;
-  flex-wrap: nowrap;
-  animation: scroll var(--animation-duration, 40s) linear infinite;
-}
-
-.scroller[data-direction="right"] .scroller__inner {
-  animation-direction: reverse;
-}
-
-.scroller[data-speed="fast"] {
-  --animation-duration: 20s;
-}
-
-.scroller[data-speed="slow"] {
-  --animation-duration: 60s;
-}
-
-/* GPU acceleration - use sparingly */
-.gpu-accel {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  /* Removed will-change to prevent memory pressure */
-}
-
-/* ===== MOBILE SCROLL PERFORMANCE ===== */
-/* 
-   IMPORTANT: Do NOT override transition-duration as it conflicts with Framer Motion.
-   Framer Motion calculates its own animation timing and CSS overrides break it.
-   
-   Instead, we only apply non-conflicting optimizations:
-*/
-@media (hover: none) and (pointer: coarse) {
-
-  /* Reduce large blur effects that cause GPU strain */
-  .blur-\[60px\],
-  .blur-\[80px\],
-  .blur-\[100px\],
-  .blur-\[120px\] {
-    filter: blur(20px) !important;
-  }
-
-  /* Slow down heavy continuous CSS animations (not Framer Motion) */
-  .animate-pulse-scale,
-  .animate-connection-dot,
-  .animate-connection-dot-delayed,
-  .animate-ai-pulse {
-    animation-duration: 4s !important;
+@media (min-width: 640px) {
+  :root {
+    --lw: 300px;
   }
 }
 
-/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+html {
+  scrollbar-gutter: stable;
+}
 
-/* Shimmer animation for loading states */
-@keyframes shimmer {
+html.intro-seq {
+  --intro-offset: 1650ms;
+  --header-delay: 2.15s;
+}
+
+html.intro {
+  overflow: hidden;
+}
+
+.hero {
+  --frame-top: 8px;
+  --frame-r: 28px;
+  --vc: calc(50vh - var(--frame-top));
+  --wr: calc(var(--lw) * 0.1135);
+}
+
+@supports (height: 1svh) {
+  .hero {
+    --vc: calc(50svh - var(--frame-top));
+  }
+}
+
+@media (min-width: 640px) {
+  .hero {
+    --frame-top: 12px;
+    --frame-r: 36px;
+  }
+}
+
+.hero-frame {
+  border-radius: var(--frame-r);
+  min-height: max(680px, calc(100vh - var(--frame-top) * 2));
+  min-height: max(680px, calc(100svh - var(--frame-top) * 2));
+}
+
+@media (min-width: 640px) {
+  .hero-frame {
+    min-height: max(720px, calc(100vh - var(--frame-top) * 2));
+    min-height: max(720px, calc(100svh - var(--frame-top) * 2));
+  }
+}
+
+.intro-logo {
+  display: none;
+}
+
+html.intro .intro-logo {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--frame-top) + var(--vc));
+  z-index: 60;
+  width: var(--lw);
+  aspect-ratio: 1329 / 239;
+  transform: translate(-50%, -50%);
+  color: var(--color-ink);
+  pointer-events: none;
+}
+
+html.intro .hero-frame {
+  animation: intro-frame 1.2s linear 1.35s both;
+}
+
+html.intro-seq .hero-zoom {
+  animation: intro-zoom 1.9s var(--ease-out-quart) 1.4s both;
+}
+
+html.intro .intro-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 0.7s var(--ease-in-out-soft) 0.05s both;
+}
+
+html.intro .intro-zig {
+  animation:
+    intro-wipe 0.45s var(--ease-in-out-soft) 0.3s both,
+    intro-fade-out 0.12s linear 1.22s both;
+}
+
+html.intro .intro-mark {
+  transform-origin: 50% 50%;
+  animation: intro-mark 0.8s linear 1.05s both;
+}
+
+html.intro .intro-line > svg {
+  animation: line-rise 0.75s var(--ease-out-expo) both;
+}
+
+html.intro .intro-line:nth-child(1) > svg {
+  animation-delay: 0.32s;
+}
+
+html.intro .intro-line:nth-child(2) > svg {
+  animation-delay: 0.42s;
+}
+
+html.intro .intro-word {
+  animation: intro-word-out 0.3s cubic-bezier(0.32, 0, 0.67, 0) 1.02s both;
+}
+
+html.intro .intro-progress {
+  animation: intro-fade-out 0.25s linear 0.98s both;
+}
+
+html.intro .intro-progress > span {
+  animation: intro-progress 0.95s var(--ease-in-out-soft) 0.05s both;
+}
+
+@keyframes intro-frame {
   0% {
-    transform: translateX(-100%);
+    clip-path: inset(var(--vc) 50% calc(100% - var(--vc)) 50% round 0px);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-
+  12.5% {
+    clip-path: inset(
+      calc(var(--vc) - var(--wr)) calc(50% - var(--wr)) calc(100% - var(--vc) - var(--wr)) calc(50% - var(--wr))
+      round var(--wr)
+    );
+  }
+  17.5% {
+    clip-path: inset(
+      calc(var(--vc) - var(--wr)) calc(50% - var(--wr)) calc(100% - var(--vc) - var(--wr)) calc(50% - var(--wr))
+      round var(--wr)
+    );
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
   100% {
-    transform: translateX(100%);
+    clip-path: inset(0px 0px 0px 0px round var(--frame-r));
   }
 }
 
-/* Vertical scroll animation for testimonials */
-@keyframes scrollUp {
+@keyframes intro-zoom {
+  from { transform: scale(1.32); }
+  to { transform: none; }
+}
+
+@keyframes intro-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes intro-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes intro-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes intro-mark {
   0% {
-    transform: translateY(0);
+    transform: translateX(0) scale(1);
+    animation-timing-function: var(--ease-in-out-soft);
   }
-
-  100% {
-    transform: translateY(-50%);
+  37.5% {
+    transform: translateX(calc(var(--lw) * 0.4102)) scale(1.5);
   }
-}
-
-/* CSS animation for AnimatedGridPattern - replaces Framer Motion */
-@keyframes gridFade {
-
-  0%,
-  100% {
-    opacity: 0;
-  }
-
-  50% {
-    opacity: 0.3;
-  }
-}
-
-.animate-grid-fade {
-  opacity: 0;
-  animation: gridFade 4s ease-in-out infinite;
-}
-
-/* CSS animations for CTA - replaces Framer Motion infinite loops */
-@keyframes pulseScale {
-
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-@keyframes connectionDot {
-  0% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-
-  10% {
+  56% {
+    transform: translateX(calc(var(--lw) * 0.4102)) scale(1.5);
     opacity: 1;
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
   }
-
-  90% {
-    opacity: 1;
-  }
-
   100% {
-    transform: translateX(250%);
+    transform: translateX(calc(var(--lw) * 0.4102)) scale(2.7);
     opacity: 0;
   }
 }
 
-@keyframes aiPulseRing {
-
-  0%,
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-  }
-
-  50% {
-    transform: scale(1.1);
-    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0.1);
-  }
-}
-
-.animate-pulse-scale {
-  animation: pulseScale 2s ease-in-out infinite;
-}
-
-.animate-connection-dot {
-  animation: connectionDot 1.5s linear infinite;
-}
-
-.animate-connection-dot-delayed {
-  animation: connectionDot 1.5s linear infinite;
-  animation-delay: 0.75s;
-}
-
-.animate-ai-pulse {
-  animation: aiPulseRing 1.5s ease-in-out infinite;
-  animation-delay: 0.75s;
-}
-
-/* HowItWorks step pulse animation */
-@keyframes stepPulse {
-
-  0%,
-  100% {
+@keyframes intro-word-out {
+  to {
     opacity: 0;
-    transform: scale(0.8);
-  }
-
-  50% {
-    opacity: 0.5;
-    transform: scale(1.5);
+    transform: translateX(14px);
+    filter: blur(4px);
   }
 }
 
-.animate-step-pulse {
-  animation: stepPulse 2s ease-in-out infinite;
+@keyframes intro-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-/* Touch device optimizations - disable hover-based effects */
-@media (hover: none) and (pointer: coarse) {
+/* Header entrance lives on an inner element; the outer one owns hide/show. */
+.header-in {
+  animation: header-in 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--header-delay);
+}
 
-  /* Disable mouse-following spotlight effects on touch devices */
-  .spotlight-effect {
-    opacity: 0 !important;
-  }
+@keyframes header-in {
+  from { opacity: 0; transform: translate3d(0, -14px, 0); }
+  to { opacity: 1; transform: none; }
+}
 
-  /* Reduce animation complexity */
-  .animate-scroll {
-    animation-duration: 60s !important;
+/* ---------------------------------------------------------------------------
+   Hero — headline words rise out of masks (CSS only, so the LCP text never
+   waits for JavaScript). Delays shift automatically after the intro.
+--------------------------------------------------------------------------- */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.line-rise {
+  display: block;
+  animation: line-rise 1.2s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro-offset) + var(--d, 0ms));
+}
+
+.word-mask > .line-rise {
+  display: inline-block;
+}
+
+.fade-rise {
+  animation: fade-rise 1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro-offset) + var(--d, 0ms));
+}
+
+@keyframes line-rise {
+  from { transform: translate3d(0, 105%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fade-rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Cloud layers drift very slowly; parallax offsets are applied on a parent. */
+.cloud-drift {
+  animation: cloud-drift var(--drift, 70s) ease-in-out infinite alternate;
+}
+
+@keyframes cloud-drift {
+  from { transform: translate3d(-1.5%, 0, 0); }
+  to { transform: translate3d(1.5%, 0, 0); }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero 3D card arc. Geometry is driven by CSS variables per breakpoint.
+--------------------------------------------------------------------------- */
+.arc-stage {
+  --card-w: 124px;
+  --card-h: 156px;
+  --radius: 430px;
+  --step: 19deg;
+  --card-fs: 10.5px;
+  perspective: 640px;
+  perspective-origin: 50% 20%;
+}
+
+@media (min-width: 640px) {
+  .arc-stage {
+    --card-w: 150px;
+    --card-h: 188px;
+    --radius: 700px;
+    --step: 14deg;
+    --card-fs: 12px;
+    perspective: 820px;
   }
 }
 
-/* CSS Containment for better paint performance */
-section {
-  /* content-visibility: auto; -> REMOVED: Causing click/scroll jitter on dynamic content */
-  /* contain-intrinsic-size: auto 500px; */
-  contain: layout style;
-  /* REMOVED: transform: translateZ(0) and backface-visibility hidden were creating
-     excessive GPU layers for every section, causing scroll jitter and memory pressure.
-     The browser now naturally optimizes compositing. */
-}
-
-/* Optimize backdrop-filter on mobile (expensive GPU operation) */
-@media screen and (max-width: 768px) {
-
-  /* REDUCED blur from 8px to 4px for better performance */
-  .backdrop-blur-md,
-  .backdrop-blur-sm,
-  .backdrop-blur-lg,
-  .backdrop-blur-xl,
-  .backdrop-blur-2xl,
-  .backdrop-blur-3xl {
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
-  }
-
-  /* Reduce animation complexity on mobile */
-  .glass-panel,
-  .dark-glass {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-  }
-
-  /* Speed up long transitions on mobile for snappier feel */
-  .duration-1000 {
-    transition-duration: 300ms !important;
-  }
-
-  .duration-700 {
-    transition-duration: 250ms !important;
-  }
-
-  .duration-500 {
-    transition-duration: 200ms !important;
+@media (min-width: 1024px) {
+  .arc-stage {
+    --card-w: 176px;
+    --card-h: 218px;
+    --radius: 980px;
+    --step: 12.5deg;
+    --card-fs: 13px;
+    perspective: 980px;
   }
 }
 
-/* Tablet optimizations (768px - 1024px) */
-@media screen and (min-width: 768px) and (max-width: 1024px) {
-
-  /* Slightly reduce backdrop blur on tablets */
-  .backdrop-blur-md,
-  .backdrop-blur-lg {
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-  }
-
-  /* Speed up some transitions on tablets */
-  .duration-1000 {
-    transition-duration: 700ms !important;
+@media (min-width: 1536px) {
+  .arc-stage {
+    --card-w: 192px;
+    --card-h: 236px;
+    --radius: 1120px;
+    --step: 12deg;
+    --card-fs: 14px;
+    perspective: 1100px;
   }
 }
 
+@media (min-width: 1024px) and (max-height: 880px) {
+  .arc-stage {
+    --card-w: 144px;
+    --card-h: 178px;
+    --radius: 880px;
+    --step: 13deg;
+    --card-fs: 11px;
+    perspective: 920px;
+  }
+}
 
-/* Respect user's motion preferences */
+.arc-3d {
+  transform-style: preserve-3d;
+}
+
+.arc-offset {
+  transform: translateZ(calc(var(--radius) * -1));
+}
+
+.arc-sway {
+  animation: arc-sway 16s var(--ease-in-out-soft) infinite alternate;
+}
+
+@keyframes arc-sway {
+  from { transform: rotateY(-2.5deg); }
+  to { transform: rotateY(2.5deg); }
+}
+
+.arc-slot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--radius));
+  animation: arc-deal 1.5s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro-offset) + 420ms + var(--order) * 70ms);
+}
+
+@keyframes arc-deal {
+  from {
+    transform: rotateY(0deg) translateZ(calc(var(--radius) - 120px)) translateY(70px);
+  }
+  to {
+    transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--radius)) translateY(0);
+  }
+}
+
+.arc-face {
+  font-size: var(--card-fs);
+  animation: fade-rise 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro-offset) + 420ms + var(--order) * 70ms);
+}
+
+.arc-float {
+  animation: float var(--float-dur, 7s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@media (max-width: 639px) {
+  .arc-slot[data-edge='true'] {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Micro-UI animations used inside cards
+--------------------------------------------------------------------------- */
+.wave-bar {
+  transform-origin: center;
+  animation: wave 1.1s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.toast-loop {
+  animation: toast-loop 6s var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes toast-loop {
+  0%, 8% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); }
+  16%, 82% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  92%, 100% { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.98); }
+}
+
+.kanban-chip {
+  animation: kanban 7.5s var(--ease-in-out-soft) infinite;
+}
+
+@keyframes kanban {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  6%, 22% { transform: translate3d(0, 0, 0); opacity: 1; }
+  34%, 52% { transform: translate3d(calc(100% + var(--gap, 8px)), 0, 0); opacity: 1; }
+  64%, 90% { transform: translate3d(calc(200% + var(--gap, 8px) * 2), 0, 0); opacity: 1; }
+  100% { transform: translate3d(calc(200% + var(--gap, 8px) * 2), 0, 0); opacity: 0; }
+}
+
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 3.6s var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes bar-grow {
+  0% { transform: scaleY(0.15); }
+  35%, 85% { transform: scaleY(1); }
+  100% { transform: scaleY(0.15); }
+}
+
+.bar-rise {
+  transform-origin: bottom;
+  animation: bar-rise 1.2s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro-offset) + var(--d, 0ms));
+}
+
+@keyframes bar-rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* A short beam (30% of its track) that travels the full track width. */
+.flow-beam {
+  width: 30%;
+  animation: flow-beam 2.6s var(--ease-in-out-soft) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes flow-beam {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(333%, 0, 0); }
+}
+
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s var(--ease-out-expo) forwards;
+  animation-delay: var(--d, 300ms);
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.scroll-column {
+  animation: scroll-column var(--dur, 40s) linear infinite;
+}
+
+@keyframes scroll-column {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+
+.hover-pause:hover .scroll-column,
+.hover-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ---------------------------------------------------------------------------
+   Performance: a shared observer marks off-screen sections and their CSS
+   animations pause, freeing the compositor while scrolling elsewhere.
+--------------------------------------------------------------------------- */
+[data-offscreen='true'],
+[data-offscreen='true'] * {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
-}
 
-/* Optimize transform animations for GPU - removed broad will-change */
-.animate-scroll {
-  transform: translateZ(0);
-}
-
-.animate-spin {
-  transform: translateZ(0);
-}
-
-/* ===== MOBILE-SPECIFIC PERFORMANCE ===== */
-@media screen and (max-width: 768px) {
-
-  /* Optimize scroll performance */
-  html,
-  body {
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* Reduce motion complexity - faster, simpler transitions */
-  .transition-all {
-    transition-property: opacity, transform !important;
-    transition-duration: 0.15s !important;
-  }
-
-  /* Targeted hardware acceleration only for infinite scroll */
-  .animate-scroll {
-    transform: translateZ(0);
-    backface-visibility: hidden;
-  }
-}
-
-/* Low-power device optimizations */
-@media screen and (max-width: 480px) {
-
-  /* Even faster animations for small phones */
-  * {
-    transition-duration: 0.15s !important;
-  }
-
-  /* Simplify shadows on low-power devices */
-  .shadow-xl,
-  .shadow-2xl {
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }

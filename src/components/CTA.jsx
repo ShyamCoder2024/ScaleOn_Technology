@@ -1,167 +1,108 @@
-import React, { useRef, useState, useEffect, memo } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { contact, cta } from '../lib/content';
+import { PillLink } from './ui/Button';
+import { Mark } from './ui/Logo';
+import { Reveal } from './ui/Reveal';
+import { Mark3D } from './cta/Mark3D';
 
-const TypingHeadline = memo(({ text, className }) => {
-    const [displayedText, setDisplayedText] = useState("");
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: "50px" });
+function StrategyCallCard() {
+  return (
+    <div className="rounded-[26px] bg-white/85 p-5 text-ink shadow-[0_30px_60px_-30px_rgba(9,44,110,0.6)] ring-1 ring-white backdrop-blur-xl sm:p-6">
+      <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-azure-600">15-minute call</p>
+      <h3 className="mt-2 text-[22px] font-medium tracking-[-0.03em]">{cta.call.title}</h3>
+      <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{cta.call.description}</p>
+      <div aria-hidden="true" className="mt-5 flex items-center gap-3 rounded-2xl bg-mist p-3">
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-[12px] font-semibold ring-1 ring-ink/5">
+          You
+        </span>
+        <span className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-ink/10">
+          <span className="flow-beam absolute inset-y-0 left-0 bg-[linear-gradient(90deg,transparent,#2a82ee,transparent)]" />
+        </span>
+        <span className="relative grid size-11 shrink-0 place-items-center rounded-full bg-ink">
+          <span className="absolute inset-0 animate-pulse-ring rounded-full bg-ink/40" />
+          <Mark tone="light" className="relative size-5" />
+        </span>
+      </div>
+      <PillLink
+        href={contact.whatsappUrl}
+        variant="ink"
+        target="_blank"
+        rel="noopener noreferrer"
+        magnetic={false}
+        className="mt-5 w-full justify-between"
+      >
+        Book on WhatsApp
+      </PillLink>
+    </div>
+  );
+}
 
-    useEffect(() => {
-        if (isInView) {
-            let i = 0;
-            const timer = setInterval(() => {
-                setDisplayedText(text.substring(0, i + 1));
-                i++;
-                if (i === text.length) clearInterval(timer);
-            }, 50);
-            return () => clearInterval(timer);
-        }
-    }, [isInView, text]);
+export function CTA() {
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="px-2 sm:px-3">
+      <div className="relative isolate overflow-hidden rounded-[28px] sm:rounded-[36px]">
+        <div aria-hidden="true" className="sky-gradient absolute inset-0 -z-10" />
+        <img
+          src="/hero/clouds-near-1200.webp"
+          srcSet="/hero/clouds-near-1200.webp 1200w, /hero/clouds-near-2400.webp 2400w"
+          sizes="(max-width: 1023px) 100vw, 1240px"
+          width="2400"
+          height="465"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute -bottom-[4%] left-1/2 -z-10 w-[260%] max-w-none -translate-x-1/2 select-none sm:w-[170%] lg:-bottom-[10%] lg:left-auto lg:right-[-38%] lg:w-[110%] lg:translate-x-0 lg:[mask-image:linear-gradient(90deg,transparent,#000_24%)]"
+        />
+        <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 -z-10 opacity-35" />
 
-    return (
-        <div className={`relative ${className}`} ref={ref}>
-            <span className="opacity-0 select-none block" aria-hidden="true">
-                {text}
-            </span>
-            <span className="absolute top-0 left-0">
-                {displayedText}
-                {/* PERFORMANCE: Use CSS animation instead of Framer Motion */}
-                <span className="inline-block w-[3px] h-[0.8em] bg-indigo-600 ml-1 align-middle typing-cursor" />
-            </span>
+        <div className="mx-auto grid w-full max-w-[1240px] items-center gap-6 px-5 pb-14 pt-20 sm:px-8 sm:pb-20 sm:pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10 lg:pb-24">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            <Reveal>
+              <p className="glass-dark inline-flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-4 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-white/90">
+                <span className="size-2 rounded-full bg-volt" />
+                {cta.eyebrow}
+              </p>
+            </Reveal>
+            <Reveal delay={80}>
+              <h2
+                id="contact-title"
+                className="mt-6 max-w-[14ch] text-balance text-[40px] font-[440] leading-[1.02] tracking-[-0.045em] text-white sm:text-[56px] lg:text-[66px]"
+              >
+                {cta.title}
+              </h2>
+            </Reveal>
+            <Reveal delay={160}>
+              <p className="mt-6 max-w-[44ch] text-pretty text-[15px] leading-relaxed text-white/80 sm:text-[17px]">
+                {cta.description}
+              </p>
+            </Reveal>
+            <Reveal delay={240} className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <PillLink href={contact.whatsappUrl} variant="volt" target="_blank" rel="noopener noreferrer">
+                Get your free plan
+              </PillLink>
+              <PillLink href={`mailto:${contact.email}`} variant="glass" icon={false}>
+                Email us
+              </PillLink>
+            </Reveal>
+            <Reveal delay={300}>
+              <p className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-white/80">
+                <span className="size-1.5 animate-blink rounded-full bg-volt" />
+                {cta.note}
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="relative mx-auto flex w-full max-w-[460px] flex-col lg:max-w-[540px]">
+            <Mark3D className="aspect-square w-[78%] self-center lg:w-[76%] lg:self-start" />
+            <Reveal
+              variant="scale"
+              delay={200}
+              className="relative z-10 -mt-16 w-full sm:-mt-24 lg:-mt-36 lg:w-[330px] lg:self-end"
+            >
+              <StrategyCallCard />
+            </Reveal>
+          </div>
         </div>
-    );
-});
-TypingHeadline.displayName = 'TypingHeadline';
-
-const CTA = () => {
-    const containerRef = useRef(null);
-    const [buttonHover, setButtonHover] = useState(false);
-
-    return (
-        <section ref={containerRef} id="contact" className="py-16 pb-24 md:py-32 relative overflow-hidden isolate">
-            <div className="absolute inset-0 -z-10" />
-
-            {/* Ambient Glows - PERFORMANCE: radial gradients replace blur-[120px] */}
-            <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(238,242,255,0.8)_0%,rgba(238,242,255,0.45)_45%,transparent_72%)] pointer-events-none" />
-            <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(250,245,255,0.8)_0%,rgba(250,245,255,0.45)_45%,transparent_72%)] pointer-events-none" />
-
-            {/* Grid Pattern */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="flex flex-col lg:flex-row items-center justify-between gap-16 lg:gap-24">
-
-                    {/* Left: Text Content */}
-                    <div className="flex-1 text-center lg:text-left w-full flex flex-col items-center lg:items-start">
-                        <motion.div
-                            initial={{ opacity: 0.85, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, margin: "50px" }}
-                            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/50 text-indigo-600 text-xs font-bold uppercase tracking-widest mb-8 shadow-sm"
-                        >
-                            <Sparkles className="w-3.5 h-3.5 fill-indigo-600" />
-                            <span>Transform Today</span>
-                        </motion.div>
-
-                        {/* Stable Typewriter Headline */}
-                        <div className="mb-8 min-h-[120px] flex items-center justify-center lg:justify-start">
-                            <TypingHeadline
-                                text="Ready to remove the manual work?"
-                                className="text-4xl lg:text-5xl font-display font-bold tracking-tight leading-[1.1] text-zinc-900"
-                            />
-                        </div>
-
-                        <p className="text-zinc-500 text-lg leading-relaxed max-w-xl mb-10">
-                            Get a free automation plan tailored to your business structure. Practical steps you can implement next week.
-                        </p>
-
-                        <motion.div
-                            initial={{ opacity: 0.85, y: 10 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "50px" }}
-                            transition={{ delay: 0.15 }}
-                            className="flex flex-col items-center lg:items-start gap-4"
-                        >
-                            <a
-                                href="https://wa.me/918459311191?text=Hi%2C%20I%27m%20interested%20in%20your%20automation%20services"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onMouseEnter={() => setButtonHover(true)}
-                                onMouseLeave={() => setButtonHover(false)}
-                                className="relative px-10 py-4 bg-zinc-900 text-white rounded-full font-bold text-lg transition-transform active:scale-95 group overflow-hidden shadow-2xl shadow-zinc-200 hover:shadow-zinc-300"
-                            >
-                                <span className="relative z-10 flex items-center justify-center gap-3">
-                                    Get Free Plan
-                                    <ArrowRight className={`w-5 h-5 transition-transform duration-300 ${buttonHover ? 'translate-x-1' : ''}`} />
-                                </span>
-                            </a>
-
-
-                            <div className="flex items-center gap-2 text-sm text-zinc-500 font-medium pl-2">
-                                <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] animate-pulse" />
-                                100% Free · No Obligation
-                            </div>
-                        </motion.div>
-                    </div>
-
-                    {/* Right: Interactive Visual */}
-                    <div className="w-full lg:w-[45%] flex justify-center lg:block">
-                        <motion.div
-                            initial={{ opacity: 0.85, scale: 0.95 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true, margin: "50px" }}
-                            transition={{ duration: 0.4 }}
-                            className="relative aspect-auto md:aspect-[4/3] rounded-[2.5rem] bg-gradient-to-br from-white to-indigo-50/50 border border-indigo-100 p-6 md:p-8 flex flex-col justify-center items-center text-center overflow-hidden shadow-[0_20px_60px_-15px_rgba(79,70,229,0.15)] backdrop-blur-sm w-[90%] max-w-[340px] mx-auto md:max-w-none md:w-full"
-                        >
-                            <div className="absolute inset-0 bg-grid-zinc-900/[0.02] -z-10" />
-
-                            {/* Decorative Rings */}
-                            <div className="hidden md:block absolute inset-0 border border-indigo-100 rounded-[2.5rem] scale-90" />
-                            <div className="hidden md:block absolute inset-0 border border-indigo-50 rounded-[2.5rem] scale-75" />
-
-                            <h3 className="text-2xl md:text-3xl font-bold text-zinc-900 mb-3 font-display relative z-10 pt-6 md:pt-0">Book Your Strategy Call</h3>
-                            <p className="text-zinc-500 text-sm md:text-base mb-8 md:mb-10 max-w-xs leading-relaxed relative z-10">
-                                15-minute call to identify your biggest automation opportunities.
-                            </p>
-
-                            {/* Interactive Connection Visual */}
-                            <div className="w-full max-w-[260px] md:max-w-xs bg-white border border-indigo-100 shadow-xl shadow-indigo-100/50 rounded-2xl p-4 flex items-center justify-between gap-2 relative z-20 mb-6 md:mb-0">
-
-                                {/* YOU Node */}
-                                <div className="flex flex-col items-center gap-2 relative z-10">
-                                    {/* PERFORMANCE: Use CSS animation instead of Framer Motion */}
-                                    <div className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 flex items-center justify-center shadow-lg shadow-indigo-100 animate-pulse-scale">
-                                        <span className="text-indigo-600 font-bold text-[10px] md:text-sm">You</span>
-                                    </div>
-                                    <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-indigo-200" />
-                                </div>
-
-                                {/* Connection Line */}
-                                <div className="h-[2px] flex-1 bg-indigo-100 relative rounded-full overflow-hidden">
-                                    {/* PERFORMANCE: Use CSS animations for moving dots */}
-                                    <div className="absolute top-0 bottom-0 w-12 bg-gradient-to-r from-transparent via-emerald-400 to-transparent blur-[1px] animate-connection-dot" />
-                                    <div className="absolute top-0 bottom-0 w-8 bg-gradient-to-r from-transparent via-emerald-400 to-transparent blur-[1px] animate-connection-dot-delayed" />
-                                </div>
-
-                                {/* AI Node */}
-                                <div className="flex flex-col items-center gap-2 relative z-10">
-                                    {/* PERFORMANCE: Use CSS animation for pulse */}
-                                    <div className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center shadow-xl relative animate-ai-pulse">
-                                        <span className="text-white font-bold text-[10px] md:text-sm relative z-10">AI</span>
-                                        <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 to-transparent rounded-full animate-pulse" />
-                                    </div>
-                                    <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-zinc-300" />
-                                </div>
-                            </div>
-
-                        </motion.div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-    );
-};
-
-export default memo(CTA);
+      </div>
+    </section>
+  );
+}
