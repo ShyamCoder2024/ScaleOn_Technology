@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../design";
 
 /* Laptop-width screens with little height (1366×768, 1280×720, tablets in
    landscape) get a compact hero so the card arc stays above the fold. */
@@ -266,6 +267,23 @@ html.js:not(.app-ready) [data-reveal] {
 @supports (height: 1svh) {
   .stack-card {
     top: min(var(--sticky-top), calc(100svh - var(--card-h, 0px) - 16px));
+  }
+}
+
+.dialog-in {
+  animation: dialog-in 0.6s var(--ease-out-expo) both;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-in {
+    animation: none;
   }
 }
 

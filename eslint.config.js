@@ -47,7 +47,12 @@ export default defineConfig([
     },
   },
   {
-    files: ['scripts/**/*.{js,mjs}', 'vite.config.js'],
+    files: ['scripts/**/*.{js,mjs}', 'vite.config.js', 'design/mockups/*.{js,mjs}'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    // Internal recording studio for the product videos; not part of the site bundle.
+    files: ['design/**/*.{js,jsx}'],
+    rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])

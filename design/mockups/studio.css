@@ -1,0 +1,50 @@
+@import "tailwindcss" source(none);
+@source "./";
+
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: block;
+  font-weight: 100 900;
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-display: block;
+  font-weight: 100 900;
+  src: url('/fonts/geist-mono-latin.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --color-ink: #0a0a0b;
+  --color-mist: #f3f4f6;
+  --color-line: #e8e9ed;
+  --color-muted: #6f7180;
+  --color-volt: #d4f55c;
+  --color-azure: #1569e2;
+}
+
+html,
+body {
+  margin: 0;
+  background: #dfe3ea;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1;
+}
+
+.stage {
+  width: 1000px;
+  height: 750px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
