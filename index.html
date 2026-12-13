@@ -13,14 +13,54 @@
     automated audits. The intro lives at the top of the page, so a reload
     starts there instead of restoring the old scroll position, and a #section
     link is followed once the intro has finished. Timing lives in src/index.css.
+
+    On phones the hero runs edge to edge, so the browser's own chrome follows
+    it: while the hero is at the top of the screen, `sky-top` on <html> and
+    the theme-color tag tint the status bar and the overscroll area with the
+    sky's top colour (--sky-top in src/index.css); past it they return to the
+    page colour. During the intro they stay white until the sky opens.
   -->
   <script>
     (function () {
       var root = document.documentElement;
       root.classList.add('js');
+
+      var phone = matchMedia('(max-width: 639px)');
+      var heroOnTop = true;
+      var skyReady = true;
+      var syncChrome = function () {
+        var sky = skyReady && heroOnTop && phone.matches;
+        root.classList.toggle('sky-top', sky);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', sky ? '#0a5bd3' : '#ffffff');
+      };
+      var showSky = function () {
+        skyReady = true;
+        syncChrome();
+      };
+      var watchHero = function () {
+        var hero = document.getElementById('top');
+        if (hero && 'IntersectionObserver' in window) {
+          new IntersectionObserver(
+            function (entries) {
+              heroOnTop = entries[entries.length - 1].isIntersecting;
+              syncChrome();
+            },
+            // Hands over to the page colour as the mist at the foot of the hero
+            // (about 24% of the screen) reaches the top edge.
+            { rootMargin: '-24% 0px 0px 0px' }
+          ).observe(hero);
+        }
+        syncChrome();
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchHero);
+      else watchHero();
+      if (phone.addEventListener) phone.addEventListener('change', syncChrome);
+
       try {
         if (/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        skyReady = false;
         var hash = location.hash;
         // Chrome decides whether to restore on reload from the previous page's
         // setting, so this stays manual and section links are followed below.
@@ -41,16 +81,23 @@
           finished = true;
           removeEventListener('scroll', toTop);
           root.classList.remove('intro');
+          showSky();
           addEventListener('hashchange', followHash);
           if (!hash) return;
           history.replaceState(history.state, '', hash);
           followHash();
         };
+        // The window reaches the top of the screen about 0.9s after it opens.
+        document.addEventListener('animationstart', function (event) {
+          if (event.animationName === 'intro-frame') setTimeout(showSky, 900);
+        });
         document.addEventListener('animationend', function (event) {
           if (event.animationName === 'intro-frame') done();
         });
         setTimeout(done, 4000);
-      } catch (error) {}
+      } catch (error) {
+        showSky();
+      }
     })();
   </script>
 

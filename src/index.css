@@ -116,19 +116,42 @@
    Base
 --------------------------------------------------------------------------- */
 @layer base {
-  html {
+  :root {
+    --sky-top: #0a5bd3;
+  }
+
+  /* The page colour lives on #root. <html> and <body> only show behind the
+     browser's own chrome and during overscroll, so on phones they can follow
+     the hero sky while it is at the top (`sky-top`, set in index.html). */
+  html,
+  body {
     background-color: #ffffff;
+    transition: background-color 0.35s linear;
+  }
+
+  html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: #ffffff;
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+  }
+
+  #root {
+    background-color: #ffffff;
+    isolation: isolate;
+  }
+
+  @media (max-width: 639px) {
+    html.sky-top,
+    html.sky-top body {
+      background-color: var(--sky-top);
+    }
   }
 
   ::selection {
@@ -334,9 +357,16 @@ html.intro {
   scroll-behavior: auto;
 }
 
+/* Phones: the hero is the screen itself — no inset, no corners. From 640px up
+   it becomes the inset, rounded frame. The intro reads the same variables, so
+   its window always opens into whichever shape applies. On phones the window
+   keeps its rounded corners and grows just past the screen (--intro-out), so
+   the corners slide off the edges instead of squaring up. */
 .hero {
-  --frame-top: 8px;
-  --frame-r: 28px;
+  --frame-top: 0px;
+  --frame-r: 0px;
+  --intro-r: 28px;
+  --intro-out: -9px;
   --vc: calc(50vh - var(--frame-top));
   --wr: calc(var(--lw) * 0.1135);
 }
@@ -351,6 +381,8 @@ html.intro {
   .hero {
     --frame-top: 12px;
     --frame-r: 36px;
+    --intro-r: 36px;
+    --intro-out: 0px;
   }
 }
 
@@ -364,6 +396,58 @@ html.intro {
   .hero-frame {
     min-height: max(720px, calc(100vh - var(--frame-top) * 2));
     min-height: max(720px, calc(100svh - var(--frame-top) * 2));
+  }
+}
+
+/* Edge-to-edge hero on phones. The top settles into one solid colour, which
+   the browser's status bar is tinted to match (see index.html), and the
+   bottom dissolves into the page through a bank of mist instead of ending on
+   a hard edge. Both sit above the grain so the joins are exact. */
+@media (max-width: 639px) {
+  .hero-frame {
+    /* The frame is the screen here, so it does not shrink away on scroll. */
+    transform: none !important;
+  }
+
+  .hero-frame::before,
+  .hero-frame::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    z-index: 45;
+    pointer-events: none;
+  }
+
+  .hero-frame::before {
+    top: 0;
+    height: 150px;
+    background: linear-gradient(
+      180deg,
+      var(--sky-top) 0%,
+      rgb(10 91 211 / 0.82) 22%,
+      rgb(10 91 211 / 0.45) 52%,
+      rgb(10 91 211 / 0.14) 80%,
+      rgb(10 91 211 / 0) 100%
+    );
+  }
+
+  /* A front bank of cloud closes the gaps along the bottom edge, and the
+     white ramp over it carries everything into the page colour. */
+  .hero-frame::after {
+    bottom: 0;
+    height: clamp(170px, 24svh, 220px);
+    background:
+      linear-gradient(
+        0deg,
+        #fff 0%,
+        #fff 5%,
+        rgb(255 255 255 / 0.92) 15%,
+        rgb(255 255 255 / 0.66) 30%,
+        rgb(255 255 255 / 0.34) 50%,
+        rgb(255 255 255 / 0.12) 72%,
+        rgb(255 255 255 / 0) 100%
+      ),
+      url('/hero/clouds-near-1200.webp') 58% calc(100% + 26px) / 250% auto no-repeat;
   }
 }
 
@@ -452,7 +536,7 @@ html.intro .intro-progress > span {
     animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
   }
   100% {
-    clip-path: inset(0px 0px 0px 0px round var(--frame-r));
+    clip-path: inset(var(--intro-out) var(--intro-out) var(--intro-out) var(--intro-out) round var(--intro-r));
   }
 }
 

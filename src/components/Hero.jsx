@@ -56,7 +56,7 @@ export function Hero() {
   const live = (value) => (reduced ? undefined : value);
 
   return (
-    <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="hero relative px-2 pt-2 sm:px-3 sm:pt-3">
+    <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="hero relative sm:px-3 sm:pt-3">
       <IntroLogo />
 
       <motion.div
