@@ -4,6 +4,10 @@ import { cn } from '../../lib/utils';
 
 const saveData = () => typeof navigator !== 'undefined' && Boolean(navigator.connection?.saveData);
 
+// Goes up whenever the walkthroughs are re-recorded, so a browser never plays
+// a copy of an older recording it saved.
+const V = '?v=2';
+
 // Walkthrough video with its poster as the baseline. The <video> is only
 // created near the viewport and only plays while visible, so a page full of
 // products costs nothing until the visitor actually reaches them. Reduced
@@ -61,8 +65,8 @@ export function ProductVideo({ product, large = false, interactive = false, play
   return (
     <div ref={wrapperRef} className={cn('relative aspect-[4/3] overflow-hidden', className)}>
       <img
-        src={`/work/${product.id}-720.webp`}
-        srcSet={`/work/${product.id}-720.webp 720w, /work/${product.id}-1280.webp 1280w`}
+        src={`/work/${product.id}-720.webp${V}`}
+        srcSet={`/work/${product.id}-720.webp${V} 720w, /work/${product.id}-1280.webp${V} 1280w`}
         sizes={large ? '(min-width: 1024px) 620px, 92vw' : '(min-width: 1024px) 380px, 84vw'}
         width={1280}
         height={960}
@@ -74,8 +78,8 @@ export function ProductVideo({ product, large = false, interactive = false, play
       {showVideo && (
         <video
           ref={videoRef}
-          src={`/work/${product.id}-${width}.mp4`}
-          poster={`/work/${product.id}-${width}.webp`}
+          src={`/work/${product.id}-${width}.mp4${V}`}
+          poster={`/work/${product.id}-${width}.webp${V}`}
           muted
           loop
           playsInline

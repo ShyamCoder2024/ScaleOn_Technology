@@ -1,4 +1,5 @@
 import { ArrowUp, Instagram, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { LOCKUP_SRC } from '../lib/brandPaths';
 import { contact, footer } from '../lib/content';
 import { Logo } from './ui/Logo';
 
@@ -100,7 +101,7 @@ export function Footer() {
 
         <div aria-hidden="true" className="pointer-events-none select-none px-5 pb-5 sm:px-8 sm:pb-8">
           <img
-            src="/brand/scaleon-logo-white.svg"
+            src={LOCKUP_SRC.light}
             alt=""
             width="1202"
             height="239"

@@ -1,10 +1,11 @@
+import { LOCKUP_SRC } from '../../lib/brandPaths';
 import { cn } from '../../lib/utils';
 
 // Official ScaleOn Technology lockup (vector, aspect 1202:239).
 export function Logo({ tone = 'dark', className, ...props }) {
   return (
     <img
-      src={tone === 'light' ? '/brand/scaleon-logo-white.svg' : '/brand/scaleon-logo.svg'}
+      src={tone === 'light' ? LOCKUP_SRC.light : LOCKUP_SRC.dark}
       alt="Scaleon Technology"
       width="1202"
       height="239"
