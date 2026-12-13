@@ -5,7 +5,7 @@ import { RING, WORD_LINE_1, WORD_LINE_2, ZIGZAG_PATH } from '../../lib/brandPath
 export function IntroLogo() {
   return (
     <div className="intro-logo" aria-hidden="true">
-      <div className="intro-mark absolute inset-y-0 left-0 w-[17.984%]">
+      <div className="intro-mark absolute inset-y-0 left-0 w-[19.884%]">
         <svg viewBox="0 0 239 239" className="absolute inset-0 size-full overflow-visible">
           <circle
             className="intro-ring"
@@ -27,13 +27,13 @@ export function IntroLogo() {
       </div>
 
       <div className="intro-word absolute inset-0">
-        <span className="intro-line absolute left-[21.169%] top-[11.31%] h-[33.46%] w-[47.605%] overflow-hidden">
+        <span className="intro-line absolute left-[23.405%] top-[11.31%] h-[33.46%] w-[52.635%] overflow-hidden">
           <svg viewBox="281.33 27.03 632.67 79.97" className="block size-full">
             <path d={WORD_LINE_1} fill="currentColor" fillRule="evenodd" />
           </svg>
         </span>
-        <span className="intro-line absolute left-[21.071%] top-[56.904%] h-[33.473%] w-[79.005%] overflow-hidden">
-          <svg viewBox="280.03 136 1049.97 80" className="block size-full">
+        <span className="intro-line absolute left-[23.297%] top-[56.904%] h-[33.473%] w-[76.786%] overflow-hidden">
+          <svg viewBox="280.03 136 922.97 80" className="block size-full">
             <path d={WORD_LINE_2} fill="currentColor" fillRule="evenodd" />
           </svg>
         </span>

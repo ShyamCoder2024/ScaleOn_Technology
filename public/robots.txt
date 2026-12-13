@@ -1,4 +1,4 @@
-# ScaleOn Technologies - Robots.txt
+# ScaleOn Technology - Robots.txt
 User-agent: *
 Allow: /
 

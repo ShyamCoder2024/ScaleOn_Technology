@@ -237,7 +237,7 @@ export function Header() {
         >
           <a
             href="#top"
-            aria-label="Scaleon Technologies — back to top"
+            aria-label="Scaleon Technology — back to top"
             className="relative block h-7 w-[156px] shrink-0 sm:h-8 sm:w-[178px]"
           >
             <Logo

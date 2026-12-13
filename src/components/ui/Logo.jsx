@@ -1,12 +1,12 @@
 import { cn } from '../../lib/utils';
 
-// Official ScaleOn Technologies lockup (vector, aspect 1329:239).
+// Official ScaleOn Technology lockup (vector, aspect 1202:239).
 export function Logo({ tone = 'dark', className, ...props }) {
   return (
     <img
       src={tone === 'light' ? '/brand/scaleon-logo-white.svg' : '/brand/scaleon-logo.svg'}
-      alt="Scaleon Technologies"
-      width="1329"
+      alt="Scaleon Technology"
+      width="1202"
       height="239"
       decoding="async"
       className={cn('h-8 w-auto', className)}

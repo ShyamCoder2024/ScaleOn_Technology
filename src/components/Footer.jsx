@@ -3,8 +3,8 @@ import { contact, footer } from '../lib/content';
 import { Logo } from './ui/Logo';
 
 const SOCIALS = [
-  { label: 'Scaleon Technologies on LinkedIn', href: contact.linkedin, icon: Linkedin },
-  { label: 'Scaleon Technologies on Instagram', href: contact.instagram, icon: Instagram },
+  { label: 'Scaleon Technology on LinkedIn', href: contact.linkedin, icon: Linkedin },
+  { label: 'Scaleon Technology on Instagram', href: contact.instagram, icon: Instagram },
 ];
 
 const heading = 'font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white/40';
@@ -81,7 +81,7 @@ export function Footer() {
 
           <div className="mt-16 flex flex-col-reverse items-start gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
-              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Scaleon Technologies. All rights
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Scaleon Technology. All rights
               reserved.
             </p>
             <a
@@ -102,7 +102,7 @@ export function Footer() {
           <img
             src="/brand/scaleon-logo-white.svg"
             alt=""
-            width="1329"
+            width="1202"
             height="239"
             loading="lazy"
             decoding="async"

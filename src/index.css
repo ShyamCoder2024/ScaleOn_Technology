@@ -331,15 +331,17 @@ html.js:not(.app-ready) [data-reveal] {
    1.35s  a window opens inside the ring…
    1.56s  …and expands into the full hero frame (done at 2.55s)
 --------------------------------------------------------------------------- */
+/* --lw is the width of the lockup (1202 x 239 units) in the intro. It is set
+   so the mark stands 38.8px tall on phones and 54px from 640px up. */
 :root {
   --intro-offset: 0ms;
   --header-delay: 0.1s;
-  --lw: 216px;
+  --lw: 195.36px;
 }
 
 @media (min-width: 640px) {
   :root {
-    --lw: 300px;
+    --lw: 271.33px;
   }
 }
 
@@ -368,7 +370,7 @@ html.intro {
   --intro-r: 28px;
   --intro-out: -9px;
   --vc: calc(50vh - var(--frame-top));
-  --wr: calc(var(--lw) * 0.1135);
+  --wr: calc(var(--lw) * 0.1255);
 }
 
 @supports (height: 1svh) {
@@ -462,7 +464,7 @@ html.intro .intro-logo {
   top: calc(var(--frame-top) + var(--vc));
   z-index: 60;
   width: var(--lw);
-  aspect-ratio: 1329 / 239;
+  aspect-ratio: 1202 / 239;
   transform: translate(-50%, -50%);
   color: var(--color-ink);
   pointer-events: none;
@@ -564,15 +566,15 @@ html.intro .intro-progress > span {
     animation-timing-function: var(--ease-in-out-soft);
   }
   37.5% {
-    transform: translateX(calc(var(--lw) * 0.4102)) scale(1.5);
+    transform: translateX(calc(var(--lw) * 0.4007)) scale(1.5);
   }
   56% {
-    transform: translateX(calc(var(--lw) * 0.4102)) scale(1.5);
+    transform: translateX(calc(var(--lw) * 0.4007)) scale(1.5);
     opacity: 1;
     animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
   }
   100% {
-    transform: translateX(calc(var(--lw) * 0.4102)) scale(2.7);
+    transform: translateX(calc(var(--lw) * 0.4007)) scale(2.7);
     opacity: 0;
   }
 }

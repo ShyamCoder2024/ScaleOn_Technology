@@ -23,7 +23,7 @@ export function assertPrerenderedHtml(html, outputName = 'dist/index.html') {
   }
 
   const rootText = textOf(rootHtml);
-  for (const content of ['Scaleon Technologies', 'Frequently asked questions']) {
+  for (const content of ['Scaleon Technology', 'Frequently asked questions']) {
     if (!rootText.includes(content)) problems.push(content);
   }
 
