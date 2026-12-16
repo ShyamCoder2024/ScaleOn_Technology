@@ -3,6 +3,21 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { vitePrerenderPlugin } from 'vite-prerender-plugin'
 import { assertPrerenderedHtml } from './scripts/verify-prerender.mjs'
+import { seoFiles } from './src/lib/seo.js'
+
+// sitemap.xml, llms.txt, llms-full.txt and index.md are written from the same
+// content as the page (src/lib/seo.js), so they are always up to date.
+function emitSeoFiles() {
+  return {
+    name: 'emit-seo-files',
+    apply: 'build',
+    generateBundle() {
+      for (const [fileName, source] of Object.entries(seoFiles())) {
+        this.emitFile({ type: 'asset', fileName, source })
+      }
+    },
+  }
+}
 
 function verifyPrerenderedHomepage() {
   return {
@@ -30,6 +45,7 @@ export default defineConfig({
       renderTarget: '#root',
     }),
     verifyPrerenderedHomepage(),
+    emitSeoFiles(),
   ],
   build: {
     // Three.js is an intentionally large standalone chunk. It loads only when

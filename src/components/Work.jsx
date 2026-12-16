@@ -117,7 +117,10 @@ function FeaturedCard({ product, index, total, progress, live, onOpen }) {
 // The whole card is clickable through the heading button's stretched ::after.
 function SuiteCard({ product, onOpen }) {
   return (
-    <article className="group/card relative flex h-full flex-col overflow-hidden rounded-[22px] bg-ink-2 ring-1 ring-white/10 transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-volt">
+    <article
+      id={`product-${product.id}`}
+      className="group/card relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[22px] bg-ink-2 ring-1 ring-white/10 transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-volt"
+    >
       <div className="p-2" style={{ background: `radial-gradient(90% 80% at 70% 10%, ${product.accent}38, transparent 70%)` }}>
         <ProductVideo product={product} playThreshold={0.6} className="rounded-[16px] ring-1 ring-white/10" />
       </div>
@@ -132,6 +135,22 @@ function SuiteCard({ product, onOpen }) {
           </button>
         </h4>
         <p className="mt-1.5 text-pretty text-[14px] leading-snug text-white/55">{product.title}</p>
+        {/* The card opens a viewer with the full description. The same text is
+            kept here for screen readers, search engines and AI assistants,
+            which read the page without opening it. */}
+        <div className="sr-only">
+          <p>{product.description}</p>
+          <ol>
+            {product.beats.map((beat) => (
+              <li key={beat.at}>{beat.label}</li>
+            ))}
+          </ol>
+          <ul>
+            {product.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        </div>
         <span
           aria-hidden="true"
           className="mt-auto inline-flex items-center gap-2 pt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/70 transition-colors group-hover/card:text-white"

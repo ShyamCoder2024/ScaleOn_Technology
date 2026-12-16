@@ -1,6 +1,11 @@
-# ScaleOn Technology - Robots.txt
+# Scaleon Technology - https://www.scaleontechnology.in/
+#
+# Everyone is welcome to read the whole site: search engines (Google, Bing),
+# AI search and assistants (ChatGPT, Claude, Perplexity, Gemini, Copilot) and
+# the crawlers that train them. The whole site in plain text for AI tools:
+# https://www.scaleontechnology.in/llms.txt
+
 User-agent: *
 Allow: /
 
-# Sitemap location
 Sitemap: https://www.scaleontechnology.in/sitemap.xml

@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { mediaVersion as V } from '../../lib/content';
 import { useHydrated, useReducedMotionPref } from '../../lib/hooks';
 import { cn } from '../../lib/utils';
 
 const saveData = () => typeof navigator !== 'undefined' && Boolean(navigator.connection?.saveData);
-
-// Goes up whenever the walkthroughs are re-recorded, so a browser never plays
-// a copy of an older recording it saved.
-const V = '?v=2';
 
 // Walkthrough video with its poster as the baseline. The <video> is only
 // created near the viewport and only plays while visible, so a page full of
@@ -72,7 +69,7 @@ export function ProductVideo({ product, large = false, interactive = false, play
         height={960}
         loading="lazy"
         decoding="async"
-        alt={`${product.name} — ${product.category.toLowerCase()} dashboard`}
+        alt={`${product.name} — ${product.category} dashboard`}
         className="absolute inset-0 size-full object-cover"
       />
       {showVideo && (

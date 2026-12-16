@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Page not found | Scaleon Technology</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Shown for any address that does not exist. Standalone on purpose: it
+       uses the same fonts, colours and button as the site (src/index.css)
+       without loading the app. -->
+  <style>
+    @font-face {
+      font-family: 'Geist';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 100 900;
+      src: url('/fonts/geist-latin.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Geist Mono';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 100 900;
+      src: url('/fonts/geist-mono-latin.woff2') format('woff2');
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      background: #fff;
+      color: #0a0a0b;
+      font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      padding: 28px 28px 0;
+    }
+
+    header img {
+      display: block;
+      width: auto;
+      height: 28px;
+    }
+
+    main {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 48px 24px 96px;
+      text-align: center;
+    }
+
+    .eyebrow,
+    .button {
+      font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(10, 10, 11, 0.6);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+    }
+
+    .eyebrow::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2a82ee;
+      content: '';
+    }
+
+    h1 {
+      max-width: 14ch;
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 36ch;
+      color: #6a6b75;
+      font-size: 15px;
+      line-height: 1.625;
+      text-wrap: pretty;
+    }
+
+    .button {
+      display: inline-flex;
+      height: 48px;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 0 6px 0 24px;
+      border-radius: 999px;
+      background: #0a0a0b;
+      box-shadow: 0 12px 30px -14px rgba(10, 10, 11, 0.6);
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .button:hover {
+      background: #1b1b20;
+    }
+
+    .button:focus-visible,
+    header a:focus-visible {
+      outline: 2px solid #2a82ee;
+      outline-offset: 4px;
+    }
+
+    .button span {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: #d4f55c;
+      color: #0a0a0b;
+    }
+
+    @media (min-width: 640px) {
+      header {
+        padding: 36px 44px 0;
+      }
+
+      header img {
+        height: 32px;
+      }
+
+      h1 {
+        font-size: 54px;
+      }
+
+      p {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a href="/" aria-label="Scaleon Technology — home">
+      <img src="/brand/scaleon-logo.svg?v=2" alt="Scaleon Technology" width="1202" height="239" />
+    </a>
+  </header>
+  <main>
+    <span class="eyebrow">Error 404</span>
+    <h1>This page doesn't exist.</h1>
+    <p>The link may be old or mistyped. Everything we build is on the homepage.</p>
+    <a class="button" href="/">
+      Back to the homepage
+      <span aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 7h10v10" />
+          <path d="M7 17 17 7" />
+        </svg>
+      </span>
+    </a>
+  </main>
+</body>
+
+</html>

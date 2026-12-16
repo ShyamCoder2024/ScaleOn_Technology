@@ -70,6 +70,11 @@ export const services = [
   },
 ];
 
+// Added to the address of every walkthrough video and poster. It goes up
+// whenever they are re-recorded, so a browser never plays a copy of an older
+// recording it saved (versioned files are cached for a year, see vercel.json).
+export const mediaVersion = '?v=2';
+
 // Every product has a 12-second walkthrough video recorded from the mockup
 // studio (design/mockups). `beats` drive both the on-video captions and the
 // step highlights on the site, so they always stay in sync.
