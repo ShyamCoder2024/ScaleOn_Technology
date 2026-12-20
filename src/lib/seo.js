@@ -28,7 +28,7 @@ export const SITE_URL = 'https://www.scaleontechnology.in';
 
 // The day the visible content last changed. Search engines only trust this
 // date when it is honest, so move it when the copy changes, not on every build.
-export const CONTENT_UPDATED = '2026-12-16';
+export const CONTENT_UPDATED = '2026-12-20';
 
 // The search title and description. index.html carries the same two strings;
 // the build fails if they ever differ (scripts/verify-prerender.mjs).

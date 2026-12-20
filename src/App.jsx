@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Industries } from './components/Industries';
+import { Overview } from './components/Overview';
 import { Principles } from './components/Principles';
 import { ProblemSolution } from './components/ProblemSolution';
 import { Process } from './components/Process';
@@ -53,6 +54,7 @@ export default function App() {
         <Services />
         <Work />
         <Process />
+        <Overview />
         <Audience />
         <Principles />
         <Testimonials />

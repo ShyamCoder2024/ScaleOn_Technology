@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./components/overview/overview.css";
 @source not "../design";
 
 /* Laptop-width screens with little height (1366×768, 1280×720, tablets in

@@ -300,6 +300,36 @@ export const steps = [
   },
 ];
 
+// The feature mosaic between "How it works" and "Who we help"
+// (components/Overview.jsx). The tool chips and the sample week in the chart
+// are drawn there, next to their artwork.
+export const overview = {
+  automate: {
+    accent: 'Automate',
+    title: ['your work.', 'Focus on what matters.'],
+    description: 'AI-powered workflows that save teams hours every week.',
+    badge: 'Workflow Automated',
+  },
+  notification: {
+    title: 'Automation completed!',
+    text: 'Weekly client report sent automatically',
+    time: '2:34 PM',
+  },
+  connect: {
+    title: ['Connect your', 'Tools Now.'],
+    description: '120+ integrations available',
+  },
+  insights: {
+    tag: 'Productivity Insights',
+    value: '48 hours',
+    label: 'saved this week!',
+  },
+  search: {
+    title: ['Find anything', 'instantly'],
+    placeholder: 'Search tasks, docs, workflows...',
+  },
+};
+
 export const audiences = [
   {
     id: 'clinics',
