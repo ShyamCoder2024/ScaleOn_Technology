@@ -53,7 +53,7 @@ export function PillLink({ href, children, variant = 'volt', icon = true, magnet
       onPointerLeave={onPointerLeave}
       className={cn(
         'group/btn relative inline-flex h-12 select-none items-center gap-3 rounded-full font-mono text-[12px] font-medium uppercase tracking-[0.14em]',
-        'transition-[transform,background-color,border-color,box-shadow] duration-500 ease-out-expo active:scale-[0.97]',
+        'transition-[transform,scale,background-color,border-color,box-shadow] duration-500 ease-out-expo active:scale-[0.96] active:duration-150',
         icon ? 'pl-6 pr-1.5' : 'px-6',
         v.root,
         className,

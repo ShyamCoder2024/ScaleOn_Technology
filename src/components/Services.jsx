@@ -19,17 +19,17 @@ function ServiceCard({ service, index }) {
     <TiltCard
       as="article"
       max={3}
-      className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 transition-[transform,box-shadow] duration-700 ease-out-expo hover:shadow-[0_30px_60px_-34px_rgba(10,10,11,0.35)] sm:p-8"
+      className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 [--edge-inset:-1px] transition-[transform,box-shadow] duration-700 ease-out-expo hover:shadow-[0_30px_60px_-34px_rgba(10,10,11,0.35)] sm:p-8"
     >
       <div className="flex items-start justify-between">
-        <span className="grid size-12 place-items-center rounded-2xl bg-volt text-ink transition-transform duration-700 ease-out-expo group-hover/tilt:-rotate-6">
+        <span className="pop grid size-12 place-items-center rounded-2xl bg-volt text-ink transition-transform duration-700 ease-out-expo group-hover/tilt:-rotate-6">
           <Icon className="size-5" strokeWidth={2} aria-hidden="true" />
         </span>
         <span className="font-mono text-[11px] tracking-[0.16em] text-ink/35">0{index + 1}</span>
       </div>
       <h3 className="mt-7 text-[24px] font-medium leading-tight tracking-[-0.03em] sm:text-[28px]">{service.title}</h3>
       <p className="mt-3 max-w-[48ch] text-pretty text-[15px] leading-relaxed text-muted">{service.description}</p>
-      <ul className="mt-5 flex flex-wrap gap-2">
+      <ul className="cascade mt-5 flex flex-wrap gap-2">
         {service.tags.map((tag) => (
           <li
             key={tag}
@@ -51,7 +51,7 @@ function ServiceCard({ service, index }) {
 export function Services() {
   return (
     <section id="solutions" aria-labelledby="solutions-title" className="relative py-24 sm:py-32">
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+      <div className="leave mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <SectionHeading
           id="solutions-title"
           eyebrow="Our solutions"

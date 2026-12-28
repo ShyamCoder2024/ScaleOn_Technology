@@ -6,13 +6,13 @@ import { PillLink } from './ui/Button';
 import { Reveal } from './ui/Reveal';
 import { SectionHeading } from './ui/SectionHeading';
 
-function FaqItem({ faq, open, onToggle }) {
+function FaqItem({ faq, open, onToggle, delay }) {
   const id = useId();
   const buttonId = `${id}-question`;
   const panelId = `${id}-answer`;
 
   return (
-    <div className="border-b border-line">
+    <Reveal delay={delay} className="glint relative border-b border-line">
       <h3>
         <button
           id={buttonId}
@@ -22,7 +22,7 @@ function FaqItem({ faq, open, onToggle }) {
           onClick={onToggle}
           className="group flex w-full items-center justify-between gap-6 py-6 text-left text-[17px] font-medium tracking-[-0.015em] text-ink sm:text-[19px]"
         >
-          {faq.question}
+          <span className="transition-[translate] duration-500 ease-out-expo group-hover:translate-x-1">{faq.question}</span>
           <span
             aria-hidden="true"
             className={cn(
@@ -45,10 +45,18 @@ function FaqItem({ faq, open, onToggle }) {
         )}
       >
         <div className="overflow-hidden">
-          <p className="max-w-[62ch] pb-7 pr-12 text-[15.5px] leading-relaxed text-muted">{faq.answer}</p>
+          <p
+            className={cn(
+              'transition-[translate] duration-700 ease-out-expo',
+              !open && '-translate-y-2',
+              'max-w-[62ch] pb-7 pr-12 text-[15.5px] leading-relaxed text-muted',
+            )}
+          >
+            {faq.answer}
+          </p>
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }
 
@@ -57,7 +65,7 @@ export function FAQ() {
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="relative pb-24 sm:pb-32">
-      <div className="mx-auto grid w-full max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20">
+      <div className="leave mx-auto grid w-full max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
             id="faq-title"
@@ -76,16 +84,17 @@ export function FAQ() {
           </Reveal>
         </div>
 
-        <Reveal className="border-t border-line">
+        <div className="border-t border-line">
           {faqs.map((faq, index) => (
             <FaqItem
               key={faq.question}
               faq={faq}
+              delay={Math.min(index, 5) * 60}
               open={openIndex === index}
               onToggle={() => setOpenIndex((current) => (current === index ? -1 : index))}
             />
           ))}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

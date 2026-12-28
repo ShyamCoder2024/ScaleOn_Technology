@@ -41,7 +41,7 @@ export function Industries() {
         >
           Built for businesses that run on calls, WhatsApp &amp; spreadsheets
         </h2>
-        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink/75">
+        <ul className="cascade flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink/75">
           {TRUST.map(({ icon: Icon, label }) => (
             <li key={label} className="flex items-center gap-2 whitespace-nowrap">
               <Icon className="size-3.5 text-azure-600" strokeWidth={2.2} aria-hidden="true" />
@@ -52,26 +52,28 @@ export function Industries() {
       </Reveal>
 
       <Reveal variant="fade" delay={120} className="hover-pause mask-fade-x relative mt-9 overflow-hidden sm:mt-11">
-        <ul className="flex w-max animate-marquee items-center">
-          {[...industries, ...industries].map((name, index) => {
-            const Icon = ICONS[name];
-            const duplicate = index >= industries.length;
-            return (
-              <li
-                key={`${name}-${index}`}
-                aria-hidden={duplicate || undefined}
-                className="group flex shrink-0 items-center gap-3 px-6 text-[22px] font-medium tracking-[-0.03em] text-ink/30 transition-colors duration-500 hover:text-ink sm:px-9 sm:text-[28px]"
-              >
-                <Icon
-                  className="size-6 text-ink/25 transition-colors duration-500 group-hover:text-azure-600 sm:size-7"
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-                {name}
-              </li>
-            );
-          })}
-        </ul>
+        <div className="marquee-drift">
+          <ul className="flex w-max animate-marquee items-center">
+            {[...industries, ...industries].map((name, index) => {
+              const Icon = ICONS[name];
+              const duplicate = index >= industries.length;
+              return (
+                <li
+                  key={`${name}-${index}`}
+                  aria-hidden={duplicate || undefined}
+                  className="group flex shrink-0 items-center gap-3 px-6 text-[22px] font-medium tracking-[-0.03em] text-ink/30 transition-colors duration-500 hover:text-ink sm:px-9 sm:text-[28px]"
+                >
+                  <Icon
+                    className="size-6 text-ink/25 transition-colors duration-500 group-hover:text-azure-600 sm:size-7"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  {name}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </Reveal>
     </section>
   );

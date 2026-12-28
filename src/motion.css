@@ -1,0 +1,281 @@
+/* ---------------------------------------------------------------------------
+   Motion layer — section hand-overs and small details.
+
+   Nothing here changes layout. Two kinds of motion:
+   1. Scroll-linked (view timelines): progress follows the visitor's own scroll
+      and runs in the browser's scroll engine. Browsers without support simply
+      show the finished state.
+   2. One-off details that play when a [data-reveal] block arrives. They only
+      use `from` keyframes with a backwards fill, so hover styles take over as
+      soon as they end and nothing stays hidden if they never run.
+--------------------------------------------------------------------------- */
+
+/* 1. Section hand-overs ---------------------------------------------------- */
+.page-progress {
+  display: none;
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section,
+    footer {
+      view-timeline-name: --section;
+      view-timeline-axis: block;
+    }
+
+    /* The coloured panel opens to full width as it arrives and narrows again
+       as it leaves. Only the plate moves, so the text on it stays sharp. */
+    .sheet-plate {
+      animation-name: sheet-open;
+      animation-duration: auto;
+      animation-timing-function: cubic-bezier(0.3, 0.55, 0.55, 1);
+      animation-fill-mode: both;
+      animation-timeline: --section;
+      animation-range: entry 0% entry 95%;
+    }
+
+    .sheet-plate[data-close] {
+      animation-name: sheet-open, sheet-close;
+      animation-duration: auto, auto;
+      animation-timing-function: cubic-bezier(0.3, 0.55, 0.55, 1), cubic-bezier(0.4, 0, 0.8, 0.7);
+      animation-fill-mode: both, forwards;
+      animation-timeline: --section, --section;
+      animation-range: entry 0% entry 95%, exit 15% exit 100%;
+    }
+
+    /* The section being left lags behind and settles back, so the next one
+       appears to glide over it. The distance stays inside its own padding. */
+    .leave {
+      transform-origin: 50% 100%;
+      animation-name: leave;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --section;
+      animation-range: exit 8% exit 100%;
+    }
+
+    /* Rows brighten as they reach the reading area and dim at the edges. */
+    .lit-row {
+      view-timeline-name: --row;
+      view-timeline-axis: block;
+    }
+
+    .lit {
+      animation-name: lit;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --row;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .marquee-drift {
+      animation-name: marquee-drift;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --section;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .wordmark-rise {
+      animation-name: wordmark-rise;
+      animation-duration: auto;
+      animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+      animation-fill-mode: both;
+      animation-timeline: --section;
+      animation-range: entry 40% entry 100%;
+    }
+
+    .page-progress {
+      display: block;
+      transform-origin: 0 50%;
+      animation-name: page-progress;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* Off-screen sections pause their looping animations (see index.css).
+       Scroll-linked ones must keep following the scroll position. */
+    [data-offscreen='true'] :is(.sheet-plate, .leave, .lit, .marquee-drift, .wordmark-rise) {
+      animation-play-state: running !important;
+    }
+  }
+}
+
+:root {
+  --sheet-from: 0.92;
+  --sheet-to: 0.95;
+  --leave-y: 60px;
+  --leave-scale: 0.965;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --leave-y: 96px;
+    --leave-scale: 0.955;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --sheet-from: 0.88;
+    --sheet-to: 0.93;
+    --leave-y: 108px;
+  }
+}
+
+@keyframes sheet-open {
+  from { transform: scaleX(var(--sheet-from)); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes sheet-close {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(var(--sheet-to)); }
+}
+
+@keyframes leave {
+  0% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.7);
+  }
+  50% { opacity: 1; }
+  100% {
+    opacity: 0.25;
+    transform: translate3d(0, var(--leave-y), 0) scale(var(--leave-scale));
+  }
+}
+
+@keyframes lit {
+  0% { opacity: 0.4; }
+  26%, 80% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+@keyframes marquee-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-120px, 0, 0); }
+}
+
+@keyframes wordmark-rise {
+  from { opacity: 0; transform: translate3d(0, 46%, 0); }
+}
+
+@keyframes page-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* 2. Details that play once, as their block arrives ------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-inview] .pop {
+    animation: pop 0.95s cubic-bezier(0.34, 1.45, 0.5, 1) calc(var(--reveal-delay, 0ms) + 160ms + var(--d, 0ms)) backwards;
+  }
+
+  [data-inview] .cascade > * {
+    animation: rise-in 0.85s var(--ease-out-expo) calc(var(--reveal-delay, 0ms) + 180ms + var(--n, 0) * 60ms) backwards;
+  }
+
+  .cascade > :nth-child(2) { --n: 1; }
+  .cascade > :nth-child(3) { --n: 2; }
+  .cascade > :nth-child(4) { --n: 3; }
+  .cascade > :nth-child(5) { --n: 4; }
+  .cascade > :nth-child(6) { --n: 5; }
+  .cascade > :nth-child(n + 7) { --n: 6; }
+
+  /* Ticks and crosses are drawn, not faded. The gap is longer than the stroke
+     so the round cap does not leave a dot before it starts. */
+  [data-inview] .draw path {
+    stroke-dasharray: 24 26;
+    animation: stroke-in 0.7s var(--ease-in-out-soft) calc(var(--reveal-delay, 0ms) + 380ms + var(--d, 0ms)) backwards;
+  }
+
+  [data-inview] .draw path + path {
+    animation-delay: calc(var(--reveal-delay, 0ms) + 560ms + var(--d, 0ms));
+  }
+
+  [data-inview] .eyebrow-dot {
+    animation: pop 0.8s cubic-bezier(0.34, 1.45, 0.5, 1) 120ms backwards;
+  }
+
+  [data-inview] .eyebrow-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    opacity: 0;
+    animation: dot-ring 1.5s var(--ease-out-quart) 420ms;
+  }
+
+  /* A glint of light runs along the divider under a row as it arrives. */
+  .glint::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, var(--glint, rgb(42 130 238 / 0.9)), transparent);
+  }
+
+  .glint[data-inview]::after {
+    animation: glint 1.6s var(--ease-in-out-soft) calc(var(--reveal-delay, 0ms) + 200ms);
+  }
+}
+
+@keyframes pop {
+  from { opacity: 0; scale: 0.5; rotate: -16deg; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 14px; }
+}
+
+@keyframes stroke-in {
+  from { stroke-dashoffset: 25; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dot-ring {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3.1); }
+}
+
+@keyframes glint {
+  0% { opacity: 0; transform: translate3d(-60%, 0, 0) scaleX(0.4); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(60%, 0, 0) scaleX(0.4); }
+}
+
+/* 3. Edge light: a card's border catches the light nearest the cursor ------ */
+.edge-light {
+  position: absolute;
+  inset: var(--edge-inset, 0px);
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out-expo);
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    var(--edge, rgb(42 130 238 / 0.75)),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+[data-active='true'] > .edge-light {
+  opacity: 1;
+}

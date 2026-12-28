@@ -6,6 +6,8 @@ import { useScrollEffects } from '../lib/hooks';
 import { PillLink } from './ui/Button';
 import { Reveal } from './ui/Reveal';
 import { SectionHeading } from './ui/SectionHeading';
+import { SheetPlate } from './ui/SheetPlate';
+import { TiltCard } from './ui/TiltCard';
 import { BeatSteps } from './work/BeatSteps';
 import { ProductDialog } from './work/ProductDialog';
 import { ProductVideo } from './work/ProductVideo';
@@ -103,7 +105,7 @@ function FeaturedCard({ product, index, total, progress, live, onOpen }) {
               type="button"
               onClick={onOpen}
               aria-label={`Watch the ${product.name} walkthrough full size`}
-              className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-ink/75 text-white ring-1 ring-white/15 backdrop-blur transition-[transform,background-color] duration-500 ease-out-expo hover:scale-105 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
+              className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-ink/75 text-white ring-1 ring-white/15 backdrop-blur transition-[scale,background-color] duration-500 ease-out-expo hover:scale-105 active:scale-95 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
             >
               <Maximize2 className="size-4" strokeWidth={2.2} />
             </button>
@@ -117,9 +119,11 @@ function FeaturedCard({ product, index, total, progress, live, onOpen }) {
 // The whole card is clickable through the heading button's stretched ::after.
 function SuiteCard({ product, onOpen }) {
   return (
-    <article
+    <TiltCard
+      as="article"
+      max={0}
       id={`product-${product.id}`}
-      className="group/card relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[22px] bg-ink-2 ring-1 ring-white/10 transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-volt"
+      className="group/card relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[22px] bg-ink-2 ring-1 ring-white/10 [--edge:rgb(255_255_255/0.6)] transition-[translate,scale,box-shadow] duration-500 ease-out-expo data-[active=true]:duration-500 hover:-translate-y-1 active:scale-[0.985] hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-volt"
     >
       <div className="p-2" style={{ background: `radial-gradient(90% 80% at 70% 10%, ${product.accent}38, transparent 70%)` }}>
         <ProductVideo product={product} playThreshold={0.6} className="rounded-[16px] ring-1 ring-white/10" />
@@ -159,7 +163,7 @@ function SuiteCard({ product, onOpen }) {
           <ArrowUpRight className="size-3.5 transition-transform duration-500 ease-out-expo group-hover/card:rotate-45" strokeWidth={2.2} />
         </span>
       </div>
-    </article>
+    </TiltCard>
   );
 }
 
@@ -213,7 +217,7 @@ function SuiteRail({ onOpen }) {
               aria-label={label}
               disabled={disabled}
               onClick={() => scrollBy(direction)}
-              className="grid size-11 place-items-center rounded-full text-white ring-1 ring-white/20 transition-[background-color,opacity] duration-300 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt disabled:pointer-events-none disabled:opacity-30"
+              className="grid size-11 place-items-center rounded-full text-white ring-1 ring-white/20 transition-[background-color,opacity,scale] duration-300 hover:bg-white/10 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt disabled:pointer-events-none disabled:opacity-30"
             >
               <Icon className="size-4" strokeWidth={2.2} />
             </button>
@@ -251,7 +255,8 @@ export function Work() {
 
   return (
     <section id="work" aria-labelledby="work-title" className="px-2 sm:px-3">
-      <div className="relative rounded-[28px] bg-ink text-white sm:rounded-[36px]">
+      <div className="relative isolate rounded-[28px] text-white sm:rounded-[36px]">
+        <SheetPlate className="bg-ink" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[520px] rounded-t-[inherit] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(42,130,238,0.28),transparent_70%)]"

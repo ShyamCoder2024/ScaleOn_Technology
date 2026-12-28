@@ -76,7 +76,7 @@ const metric = 'text-[56px] font-medium leading-none tracking-[-0.05em] sm:text-
 
 function OperationsCard() {
   return (
-    <TiltCard max={3} className={cn(card, 'sky-gradient min-h-[380px] text-white sm:min-h-[420px] lg:min-h-full')}>
+    <TiltCard max={3} className={cn(card, 'sky-gradient min-h-[380px] text-white [--edge:rgb(255_255_255/0.9)] sm:min-h-[420px] lg:min-h-full')}>
       <img
         src="/hero/clouds-near-1200.webp"
         alt=""
@@ -112,8 +112,8 @@ function OperationsCard() {
 function StatCard({ result, tone, note }) {
   const tones = {
     mist: 'bg-mist text-ink',
-    volt: 'bg-volt text-ink',
-    ink: 'bg-ink text-white',
+    volt: 'bg-volt text-ink [--edge:rgb(255_255_255/0.95)]',
+    ink: 'bg-ink text-white [--edge:rgb(212_245_92/0.8)]',
   };
   return (
     <TiltCard max={4} className={cn(card, tones[tone], 'min-h-[240px]')}>
@@ -133,7 +133,7 @@ function StatCard({ result, tone, note }) {
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-20 sm:py-28">
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+      <div className="leave mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] lg:gap-16">
           <Reveal>
             <Eyebrow>About us</Eyebrow>

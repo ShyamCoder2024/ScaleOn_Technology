@@ -229,7 +229,7 @@ export function Header() {
       <div className="header-in px-3 pt-3 sm:px-5 sm:pt-4">
         <div
           className={cn(
-            'mx-auto flex h-14 items-center justify-between gap-4 rounded-full pl-4 pr-2 transition-[max-width,background-color,box-shadow] duration-700 ease-out-expo sm:h-[60px] sm:pl-6',
+            'relative mx-auto flex h-14 items-center justify-between gap-4 rounded-full pl-4 pr-2 transition-[max-width,background-color,box-shadow] duration-700 ease-out-expo sm:h-[60px] sm:pl-6',
             solid
               ? 'max-w-[1120px] bg-white/80 shadow-[0_12px_40px_-18px_rgba(10,10,11,0.35)] ring-1 ring-ink/[0.06] backdrop-blur-xl'
               : 'max-w-[1320px] bg-transparent',
@@ -300,13 +300,22 @@ export function Header() {
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
               className={cn(
-                'grid size-11 place-items-center rounded-full transition-colors duration-500 lg:hidden',
+                'grid size-11 place-items-center rounded-full transition-[background-color,color,scale] duration-500 active:scale-90 active:duration-150 lg:hidden',
                 solid ? 'bg-ink text-white' : 'glass-dark text-white',
               )}
             >
               <MenuIcon open={open} />
             </button>
           </div>
+          <span
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute inset-x-8 bottom-0 h-px overflow-hidden rounded-full transition-opacity duration-500',
+              solid && !open ? 'opacity-100' : 'opacity-0',
+            )}
+          >
+            <span className="page-progress h-full w-full bg-azure-500" />
+          </span>
         </div>
       </div>
 

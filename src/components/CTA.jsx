@@ -2,6 +2,8 @@ import { contact, cta } from '../lib/content';
 import { PillLink } from './ui/Button';
 import { Mark } from './ui/Logo';
 import { Reveal } from './ui/Reveal';
+import { RiseText } from './ui/RiseText';
+import { SheetPlate } from './ui/SheetPlate';
 import { Mark3D } from './cta/Mark3D';
 
 function StrategyCallCard() {
@@ -40,19 +42,21 @@ export function CTA() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="px-2 sm:px-3">
       <div className="relative isolate overflow-hidden rounded-[28px] sm:rounded-[36px]">
-        <div aria-hidden="true" className="sky-gradient absolute inset-0 -z-10" />
-        <img
-          src="/hero/clouds-near-1200.webp"
-          srcSet="/hero/clouds-near-1200.webp 1200w, /hero/clouds-near-2400.webp 2400w"
-          sizes="(max-width: 1023px) 100vw, 1240px"
-          width="2400"
-          height="465"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none absolute -bottom-[4%] left-1/2 -z-10 w-[260%] max-w-none -translate-x-1/2 select-none sm:w-[170%] lg:-bottom-[10%] lg:left-auto lg:right-[-38%] lg:w-[110%] lg:translate-x-0 lg:[mask-image:linear-gradient(90deg,transparent,#000_24%)]"
-        />
-        <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 -z-10 opacity-35" />
+        <SheetPlate className="overflow-hidden">
+          <div className="sky-gradient absolute inset-0" />
+          <img
+            src="/hero/clouds-near-1200.webp"
+            srcSet="/hero/clouds-near-1200.webp 1200w, /hero/clouds-near-2400.webp 2400w"
+            sizes="(max-width: 1023px) 100vw, 1240px"
+            width="2400"
+            height="465"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute -bottom-[4%] left-1/2 w-[260%] max-w-none -translate-x-1/2 select-none sm:w-[170%] lg:-bottom-[10%] lg:left-auto lg:right-[-38%] lg:w-[110%] lg:translate-x-0 lg:[mask-image:linear-gradient(90deg,transparent,#000_24%)]"
+          />
+          <div className="grain absolute inset-0 opacity-35" />
+        </SheetPlate>
 
         <div className="mx-auto grid w-full max-w-[1240px] items-center gap-6 px-5 pb-14 pt-20 sm:px-8 sm:pb-20 sm:pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10 lg:pb-24">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
@@ -62,14 +66,17 @@ export function CTA() {
                 {cta.eyebrow}
               </p>
             </Reveal>
-            <Reveal delay={80}>
-              <h2
+            <div>
+              <Reveal
+                as="h2"
+                variant="words"
+                delay={80}
                 id="contact-title"
                 className="mt-6 max-w-[14ch] text-balance text-[40px] font-[440] leading-[1.02] tracking-[-0.045em] text-white sm:text-[56px] lg:text-[66px]"
               >
-                {cta.title}
-              </h2>
-            </Reveal>
+                <RiseText text={cta.title} />
+              </Reveal>
+            </div>
             <Reveal delay={160}>
               <p className="mt-6 max-w-[44ch] text-pretty text-[15px] leading-relaxed text-white/80 sm:text-[17px]">
                 {cta.description}

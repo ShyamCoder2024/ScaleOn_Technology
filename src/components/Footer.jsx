@@ -2,6 +2,7 @@ import { ArrowUp, Instagram, Linkedin, Mail, MapPin, MessageCircle } from 'lucid
 import { LOCKUP_SRC } from '../lib/brandPaths';
 import { contact, footer } from '../lib/content';
 import { Logo } from './ui/Logo';
+import { Reveal } from './ui/Reveal';
 
 const SOCIALS = [
   { label: 'Scaleon Technology on LinkedIn', href: contact.linkedin, icon: Linkedin },
@@ -17,7 +18,7 @@ export function Footer() {
       <div className="relative overflow-hidden rounded-[28px] bg-ink text-white sm:rounded-[36px]">
         <div className="mx-auto w-full max-w-[1240px] px-5 pt-16 sm:px-8 sm:pt-20">
           <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10">
-            <div>
+            <Reveal>
               <Logo tone="light" loading="lazy" className="h-9 sm:h-10" />
               <p className="mt-6 max-w-[34ch] text-[15px] leading-relaxed text-white/55">{footer.tagline}</p>
               <ul className="mt-7 flex gap-2.5">
@@ -28,17 +29,17 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="grid size-11 place-items-center rounded-full bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition-colors duration-300 hover:bg-white hover:text-ink"
+                      className="grid size-11 place-items-center rounded-full bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition-[background-color,color,scale] duration-300 hover:bg-white hover:text-ink active:scale-90"
                     >
                       <Icon className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
                     </a>
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
 
-            {footer.columns.map((column) => (
-              <nav key={column.title} aria-label={column.title}>
+            {footer.columns.map((column, index) => (
+              <Reveal as="nav" key={column.title} delay={(index + 1) * 80} aria-label={column.title}>
                 <p className={heading}>{column.title}</p>
                 <ul className="mt-5 flex flex-col gap-3">
                   {column.links.map((item) => (
@@ -49,10 +50,10 @@ export function Footer() {
                     </li>
                   ))}
                 </ul>
-              </nav>
+              </Reveal>
             ))}
 
-            <div>
+            <Reveal delay={240}>
               <p className={heading}>Contact</p>
               <ul className="mt-5 flex flex-col gap-3.5">
                 <li>
@@ -77,7 +78,7 @@ export function Footer() {
                   {contact.location}
                 </li>
               </ul>
-            </div>
+            </Reveal>
           </div>
 
           <div className="mt-16 flex flex-col-reverse items-start gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
@@ -107,7 +108,7 @@ export function Footer() {
             height="239"
             loading="lazy"
             decoding="async"
-            className="mx-auto w-full max-w-[1240px] opacity-[0.06]"
+            className="wordmark-rise mx-auto w-full max-w-[1240px] opacity-[0.06]"
           />
         </div>
       </div>

@@ -1,7 +1,8 @@
 import { useCallback, useRef } from 'react';
 import { cn } from '../../lib/utils';
 
-// Subtle 3D tilt + cursor spotlight for mouse users. Values are written to CSS
+// Subtle 3D tilt, cursor spotlight and edge light for mouse users. The edge
+// colour can be set per card with the --edge variable (see src/motion.css). Values are written to CSS
 // variables once per frame, so hovering never re-renders React.
 export function TiltCard({ as: Tag = 'div', max = 5, className, children, ...props }) {
   const ref = useRef(null);
@@ -61,6 +62,7 @@ export function TiltCard({ as: Tag = 'div', max = 5, className, children, ...pro
             'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.14), transparent 45%)',
         }}
       />
+      <span aria-hidden="true" className="edge-light" />
     </Tag>
   );
 }

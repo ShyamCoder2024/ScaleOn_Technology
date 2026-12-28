@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./components/overview/overview.css";
+@import "./motion.css";
 @source not "../design";
 
 /* Laptop-width screens with little height (1366×768, 1280×720, tablets in
@@ -206,6 +207,40 @@ html.js [data-reveal='scale'] {
 html.js [data-reveal][data-inview] {
   opacity: 1;
   transform: none;
+}
+
+/* Section headings: the block stays put and its words rise out of masks, the
+   same way the hero headline does (components/ui/RiseText.jsx). */
+html.js [data-reveal='words'] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.rise-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.06em 0.16em;
+  margin: 0 -0.06em -0.16em;
+}
+
+.rise-word {
+  display: inline-block;
+}
+
+html.js [data-reveal='words'] .rise-word {
+  transform: translate3d(0, 112%, 0);
+  transition: transform 1.15s var(--ease-out-expo);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 50ms);
+}
+
+html.js [data-reveal='words'][data-inview] .rise-word {
+  transform: none;
+}
+
+html.js:not(.app-ready) .rise-word {
+  animation: reveal-fallback 0s 3s forwards;
 }
 
 html.js:not(.app-ready) [data-reveal] {
@@ -888,7 +923,8 @@ html.intro .intro-progress > span {
     scroll-behavior: auto !important;
   }
 
-  html.js [data-reveal] {
+  html.js [data-reveal],
+  html.js [data-reveal='words'] .rise-word {
     opacity: 1;
     transform: none;
   }

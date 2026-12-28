@@ -1,5 +1,6 @@
 import { cn } from '../../lib/utils';
 import { Reveal } from './Reveal';
+import { RiseText } from './RiseText';
 
 export function Eyebrow({ children, tone = 'light', className }) {
   return (
@@ -12,7 +13,7 @@ export function Eyebrow({ children, tone = 'light', className }) {
     >
       <span
         aria-hidden="true"
-        className={cn('size-1.5 rounded-full', tone === 'dark' ? 'bg-volt' : 'bg-azure-500')}
+        className={cn('eyebrow-dot relative size-1.5 rounded-full', tone === 'dark' ? 'bg-volt' : 'bg-azure-500')}
       />
       {children}
     </span>
@@ -28,8 +29,11 @@ export function SectionHeading({ id, eyebrow, title, description, align = 'cente
           <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
         </Reveal>
       )}
-      <Reveal delay={80}>
-        <h2
+      <div>
+        <Reveal
+          as="h2"
+          variant="words"
+          delay={80}
           id={id}
           className={cn(
             'text-balance text-[34px] font-medium leading-[1.04] tracking-[-0.04em] sm:text-[44px] lg:text-[54px]',
@@ -37,9 +41,9 @@ export function SectionHeading({ id, eyebrow, title, description, align = 'cente
             tone === 'dark' ? 'text-white' : 'text-ink',
           )}
         >
-          {title}
-        </h2>
-      </Reveal>
+          <RiseText text={title} />
+        </Reveal>
+      </div>
       {description && (
         <Reveal delay={160}>
           <p

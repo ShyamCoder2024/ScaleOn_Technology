@@ -19,10 +19,10 @@ function AudienceCard({ audience }) {
     <TiltCard
       as="article"
       max={4}
-      className="flex h-full min-h-[230px] flex-col rounded-[28px] border border-line bg-white p-6 transition-[transform,border-color,box-shadow] duration-700 ease-out-expo hover:border-azure-200 hover:shadow-[0_30px_60px_-36px_rgba(21,105,226,0.45)] sm:p-7"
+      className="flex h-full min-h-[230px] flex-col rounded-[28px] border border-line bg-white p-6 [--edge-inset:-1px] transition-[transform,border-color,box-shadow] duration-700 ease-out-expo hover:border-azure-200 hover:shadow-[0_30px_60px_-36px_rgba(21,105,226,0.45)] sm:p-7"
     >
       <div className="flex items-start justify-between">
-        <span className="grid size-12 place-items-center rounded-2xl bg-mist text-ink transition-colors duration-500 group-hover/tilt:bg-azure-500 group-hover/tilt:text-white">
+        <span className="pop grid size-12 place-items-center rounded-2xl bg-mist text-ink transition-colors duration-500 group-hover/tilt:bg-azure-500 group-hover/tilt:text-white">
           <Icon className="size-5" strokeWidth={1.9} aria-hidden="true" />
         </span>
         <ArrowUpRight
@@ -40,7 +40,7 @@ function AudienceCard({ audience }) {
 export function Audience() {
   return (
     <section id="who-we-help" aria-labelledby="audience-title" className="relative pb-24 sm:pb-32">
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+      <div className="leave mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <SectionHeading
           id="audience-title"
           eyebrow="Who we help"

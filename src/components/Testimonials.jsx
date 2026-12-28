@@ -46,7 +46,7 @@ const COLUMNS = [
 export function Testimonials() {
   return (
     <section aria-labelledby="testimonials-title" className="relative py-24 sm:py-32">
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+      <div className="leave mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <SectionHeading
           id="testimonials-title"
           eyebrow="Testimonials"

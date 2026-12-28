@@ -43,13 +43,13 @@ function StepCard({ step, index, fill, live }) {
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink/45">
             Step 0{index + 1}
           </span>
-          <span className="grid size-10 place-items-center rounded-2xl bg-azure-50 text-azure-600">
+          <span className="pop grid size-10 place-items-center rounded-2xl bg-azure-50 text-azure-600">
             <Icon className="size-[18px]" strokeWidth={2} aria-hidden="true" />
           </span>
         </div>
         <h3 className="mt-6 text-[34px] font-medium leading-none tracking-[-0.045em] sm:text-[42px]">{step.title}</h3>
         <p className="mt-3 text-[16px] leading-relaxed text-muted">{step.description}</p>
-        <ul className="mt-6 flex flex-col gap-2.5 border-t border-line pt-5">
+        <ul className="cascade draw mt-6 flex flex-col gap-2.5 border-t border-line pt-5">
           {step.deliverables.map((item) => (
             <li key={item} className="flex items-center gap-2.5 text-[14.5px] text-ink/75">
               <Check className="size-4 text-azure-500" strokeWidth={2.6} aria-hidden="true" />
@@ -70,7 +70,7 @@ export function Process() {
 
   return (
     <section id="process" aria-labelledby="process-title" className="relative py-24 sm:py-32">
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+      <div className="leave mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <SectionHeading
           id="process-title"
           eyebrow="How it works"

@@ -5,6 +5,7 @@ import { cn } from '../lib/utils';
 import { Mark } from './ui/Logo';
 import { Reveal } from './ui/Reveal';
 import { SectionHeading } from './ui/SectionHeading';
+import { SheetPlate } from './ui/SheetPlate';
 
 // Each problem maps to the solution with the same index. Hovering or tapping
 // a row highlights its pair on the other card (visual only).
@@ -26,8 +27,9 @@ function Row({ index, active, onActivate, tone, children }) {
     >
       <span
         aria-hidden="true"
+        style={{ '--d': `${index * 80}ms` }}
         className={cn(
-          'grid size-8 shrink-0 place-items-center rounded-full transition-[scale] duration-500 ease-out-expo',
+          'draw grid size-8 shrink-0 place-items-center rounded-full transition-[scale] duration-500 ease-out-expo',
           dark ? 'bg-volt text-ink' : 'bg-rose-100 text-rose-500',
           isActive && 'scale-110',
         )}
@@ -47,8 +49,9 @@ export function ProblemSolution() {
 
   return (
     <section aria-labelledby="problem-title" className="px-2 sm:px-3">
-      <div className="rounded-[28px] bg-mist py-20 sm:rounded-[36px] sm:py-28">
-        <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+      <div className="relative isolate rounded-[28px] py-20 sm:rounded-[36px] sm:py-28">
+        <SheetPlate close className="bg-mist" />
+        <div className="leave mx-auto w-full max-w-[1240px] px-5 sm:px-8">
           <SectionHeading
             id="problem-title"
             eyebrow="The problem"
@@ -62,7 +65,7 @@ export function ProblemSolution() {
                 <h3 className="text-[20px] font-medium tracking-[-0.02em]">Without automation</h3>
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-rose-500">Leaking revenue</span>
               </div>
-              <ul className="flex flex-col gap-1">
+              <ul className="cascade flex flex-col gap-1">
                 {problems.map((problem, index) => (
                   <Row key={problem} index={index} active={active} onActivate={setActive}>
                     {problem}
@@ -71,12 +74,12 @@ export function ProblemSolution() {
               </ul>
             </Reveal>
 
-            <div aria-hidden="true" className="relative flex items-center justify-center py-1 lg:py-0">
+            <Reveal variant="fade" delay={60} aria-hidden="true" className="relative flex items-center justify-center py-1 lg:py-0">
               <span className="absolute inset-x-1/2 inset-y-0 hidden w-px -translate-x-1/2 bg-ink/10 lg:block" />
-              <span className="relative grid size-12 rotate-90 place-items-center rounded-full bg-ink text-volt shadow-[0_10px_30px_-10px_rgba(10,10,11,0.5)] lg:rotate-0">
+              <span className="pop relative grid size-12 rotate-90 place-items-center rounded-full bg-ink text-volt shadow-[0_10px_30px_-10px_rgba(10,10,11,0.5)] lg:rotate-0">
                 <ArrowRight className="size-5" strokeWidth={2.2} />
               </span>
-            </div>
+            </Reveal>
 
             <Reveal variant="scale" delay={120} className="relative overflow-hidden rounded-[28px] bg-ink p-3 text-white sm:p-4">
               <div
@@ -90,7 +93,7 @@ export function ProblemSolution() {
                 </h3>
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-volt">Running 24/7</span>
               </div>
-              <ul className="relative flex flex-col gap-1">
+              <ul className="cascade relative flex flex-col gap-1">
                 {solutions.map((solution, index) => (
                   <Row key={solution} index={index} active={active} onActivate={setActive} tone="dark">
                     {solution}
