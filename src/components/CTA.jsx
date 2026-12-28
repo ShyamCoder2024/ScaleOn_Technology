@@ -4,7 +4,6 @@ import { Mark } from './ui/Logo';
 import { Reveal } from './ui/Reveal';
 import { RiseText } from './ui/RiseText';
 import { SheetPlate } from './ui/SheetPlate';
-import { Mark3D } from './cta/Mark3D';
 
 function StrategyCallCard() {
   return (
@@ -58,7 +57,7 @@ export function CTA() {
           <div className="grain absolute inset-0 opacity-35" />
         </SheetPlate>
 
-        <div className="mx-auto grid w-full max-w-[1240px] items-center gap-6 px-5 pb-14 pt-20 sm:px-8 sm:pb-20 sm:pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10 lg:pb-24">
+        <div className="mx-auto grid w-full max-w-[1240px] items-center gap-12 px-5 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <Reveal>
               <p className="glass-dark inline-flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-4 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-white/90">
@@ -98,16 +97,9 @@ export function CTA() {
             </Reveal>
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-[460px] flex-col lg:max-w-[540px]">
-            <Mark3D className="aspect-square w-[78%] self-center lg:w-[76%] lg:self-start" />
-            <Reveal
-              variant="scale"
-              delay={200}
-              className="relative z-10 -mt-16 w-full sm:-mt-24 lg:-mt-36 lg:w-[330px] lg:self-end"
-            >
-              <StrategyCallCard />
-            </Reveal>
-          </div>
+          <Reveal variant="scale" delay={200} className="mx-auto w-full max-w-[420px] lg:mr-0 lg:max-w-[400px]">
+            <StrategyCallCard />
+          </Reveal>
         </div>
       </div>
     </section>

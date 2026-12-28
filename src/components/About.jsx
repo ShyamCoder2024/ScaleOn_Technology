@@ -132,7 +132,7 @@ function StatCard({ result, tone, note }) {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative py-20 sm:py-28">
+    <section id="about" aria-labelledby="about-title" className="relative pt-24 sm:pt-32">
       <div className="leave mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] lg:gap-16">
           <Reveal>

@@ -149,7 +149,7 @@ export function Overview() {
   const { automate, notification, connect, insights, search } = overview;
 
   return (
-    <section id="overview" aria-labelledby="overview-title" className="px-2 pb-24 sm:px-3 sm:pb-32">
+    <section id="overview" aria-labelledby="overview-title" className="px-2 sm:px-3">
       <div className="relative isolate rounded-[28px] p-2 sm:rounded-[36px] sm:p-5 lg:p-8 2xl:p-14">
         <SheetPlate className="bg-mist [--sheet-from:0.965]" />
         <div className="fm-fit">

@@ -213,7 +213,8 @@
     animation: dot-ring 1.5s var(--ease-out-quart) 420ms;
   }
 
-  /* A glint of light runs along the divider under a row as it arrives. */
+  /* A glint of light runs along the divider under a row as it arrives. It ends
+     flush with the row: any further would widen the page on phones. */
   .glint::after {
     content: '';
     position: absolute;
@@ -248,9 +249,9 @@
 }
 
 @keyframes glint {
-  0% { opacity: 0; transform: translate3d(-60%, 0, 0) scaleX(0.4); }
+  0% { opacity: 0; transform: translate3d(-30%, 0, 0) scaleX(0.4); }
   35% { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(60%, 0, 0) scaleX(0.4); }
+  100% { opacity: 0; transform: translate3d(30%, 0, 0) scaleX(0.4); }
 }
 
 /* 3. Edge light: a card's border catches the light nearest the cursor ------ */

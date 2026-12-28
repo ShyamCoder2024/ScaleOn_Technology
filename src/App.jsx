@@ -49,13 +49,13 @@ export default function App() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Industries />
-        <About />
         <ProblemSolution />
+        <About />
         <Services />
         <Work />
-        <Process />
-        <Overview />
         <Audience />
+        <Overview />
+        <Process />
         <Principles />
         <Testimonials />
         <FAQ />

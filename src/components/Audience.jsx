@@ -39,7 +39,7 @@ function AudienceCard({ audience }) {
 
 export function Audience() {
   return (
-    <section id="who-we-help" aria-labelledby="audience-title" className="relative pb-24 sm:pb-32">
+    <section id="who-we-help" aria-labelledby="audience-title" className="relative py-24 sm:py-32">
       <div className="leave mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <SectionHeading
           id="audience-title"

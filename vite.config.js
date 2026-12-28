@@ -47,11 +47,6 @@ export default defineConfig({
     verifyPrerenderedHomepage(),
     emitSeoFiles(),
   ],
-  build: {
-    // Three.js is an intentionally large standalone chunk. It loads only when
-    // the contact section's 3D logo approaches the viewport.
-    chunkSizeWarningLimit: 600,
-  },
   server: {
     open: false,
   },

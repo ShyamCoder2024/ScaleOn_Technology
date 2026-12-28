@@ -300,7 +300,7 @@ export const steps = [
   },
 ];
 
-// The feature mosaic between "How it works" and "Who we help"
+// The feature mosaic between "Who we help" and "How it works"
 // (components/Overview.jsx). The tool chips and the sample week in the chart
 // are drawn there, next to their artwork.
 export const overview = {
